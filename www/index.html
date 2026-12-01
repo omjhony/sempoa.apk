@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Sempoa – 3 Sesi</title>
+<style>@font-face{font-family:'Mulish';font-weight:400;src:url(fonts/mulish-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Mulish';font-weight:700;src:url(fonts/mulish-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Mulish';font-weight:800;src:url(fonts/mulish-latin-800-normal.woff2) format('woff2')}@font-face{font-family:'Patrick Hand';font-weight:400;src:url(fonts/patrick-hand-latin-400-normal.woff2) format('woff2')}
+*{box-sizing:border-box}
+:root{
+  --card:#43373a;--ink:#fff;--muted:#d8cfd2;--accent:#5ec8f5;--inputbg:#2b2326;--inputbd:#3e6fd0;
+  --btn:#3dc6f0;--btntxt:#fff;--timerbg:#fff;--timertxt:#1c9a4a;--timerbd:#35d36a;--line:#6b5c61;--ph:#cbbfc3;
+}
+body.light{
+  --card:#d5ebfa;--ink:#15172b;--muted:#3b5870;--accent:#2e7fd8;--inputbg:#eaf5fd;--inputbd:#8dbdf0;
+  --btn:#2f7cf6;--btntxt:#fff;--timerbg:#2fd36b;--timertxt:#fff;--timerbd:#2fd36b;--line:#9fbfd6;--ph:#6f8da6;
+}
+html,body{margin:0;min-height:100%}
+body{font-family:'Mulish',system-ui,sans-serif;background:#fff;color:#222;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+header{background:linear-gradient(180deg,#2a9ae0,#2284cc);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:12px 18px;gap:12px;font-weight:800;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+header .brand{display:flex;align-items:center;gap:8px;font-size:clamp(14px,3.2vw,19px);letter-spacing:-.3px;white-space:nowrap}
+header .brand svg{width:30px;height:30px;flex:none}
+header .t{font-size:clamp(14px,3.2vw,20px);text-align:center;flex:1;letter-spacing:-.4px}
+header .r{display:flex;align-items:center;gap:10px;font-size:clamp(12px,2.8vw,16px);white-space:nowrap}
+#themeBtn{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.55);color:#fff;border-radius:999px;padding:5px 12px;font:800 13px 'Mulish',sans-serif;cursor:pointer}
+#themeBtn:hover{background:rgba(255,255,255,.3)}
+main{flex:1;display:flex;padding:14px 16px 8px;min-height:0;background:#fff}
+.card{flex:1;background:var(--card);border-radius:18px;color:var(--ink);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 16px 96px;min-height:440px;box-shadow:0 0 0 2px rgba(0,0,0,.12) inset}
+.counter{position:absolute;left:20px;top:14px;color:var(--accent);font-weight:800;font-size:18px}
+.timer{position:absolute;right:14px;top:12px;background:var(--timerbg);color:var(--timertxt);border:2.5px solid var(--timerbd);border-radius:10px;min-width:92px;text-align:center;padding:4px 14px;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+.timer.low{color:#d12;border-color:#d12;background:#fff}
+.nums{font-family:'Patrick Hand','Comic Sans MS',cursive;font-size:min(10vw,10.5vh,78px);line-height:1.42;font-weight:700;color:var(--ink);-webkit-text-stroke:1.2px var(--ink)}
+.nums .wrap{display:inline-block;text-align:right}
+.nums .r{display:block;white-space:nowrap}
+.nums .n{position:relative;display:inline-block}
+.nums .m{position:absolute;right:100%;padding-right:.08em}
+.big{font-family:'Patrick Hand',cursive;font-size:clamp(110px,28vw,220px);line-height:1;color:var(--accent);-webkit-text-stroke:2px var(--accent)}
+.msg{text-align:center;max-width:540px}
+.msg h2{margin:0 0 6px;font-size:28px}
+.msg p{margin:6px 0;color:var(--muted);font-size:16px}
+.btn{background:var(--btn);color:var(--btntxt);border:0;border-radius:12px;padding:14px 38px;font:800 20px 'Mulish',sans-serif;cursor:pointer;margin-top:16px;text-shadow:0 1px 2px rgba(0,0,0,.2)}
+.btn:hover{filter:brightness(1.08)}
+.row{position:absolute;left:14px;right:14px;bottom:14px;display:flex}
+.row input{flex:1;min-width:0;background:var(--inputbg);border:1.5px solid var(--inputbd);border-radius:12px 0 0 12px;color:var(--ink);font:400 26px 'Patrick Hand',cursive;padding:12px 18px;outline:none}
+.row input::placeholder{color:var(--ph);opacity:1}
+.row button{background:var(--btn);color:var(--btntxt);border:0;border-radius:0 12px 12px 0;padding:0 28px;font:800 15px 'Mulish',sans-serif;letter-spacing:.5px;cursor:pointer;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+table{border-collapse:collapse;margin:14px auto 0;font-size:15px}
+th,td{padding:6px 14px;border-bottom:1px solid var(--line)}
+th{color:var(--accent);text-align:center}
+td{text-align:center}
+.score{font-size:54px;font-weight:800;color:var(--accent);margin:6px 0}
+.dots{display:flex;gap:8px;margin-bottom:14px;justify-content:center}
+.dots span{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.dots .on{background:var(--accent)}.dots .done{background:#3ddc6b}
+.seg{display:inline-flex;border:2px solid var(--btn);border-radius:12px;overflow:hidden}
+.seg button{background:transparent;color:var(--muted);border:0;padding:10px 18px;font:800 16px 'Mulish',sans-serif;cursor:pointer}
+.seg button.on{background:var(--btn);color:var(--btntxt)}
+.copy{background:#fff;color:#2284cc;font-size:11.5px;font-weight:800;padding:6px 18px 4px}
+.ver{background:linear-gradient(180deg,#2a9ae0,#2284cc);color:#fff;font-size:11px;font-weight:700;padding:5px 16px;text-align:right}
+.hide{display:none!important}
+@media(max-width:560px){header .r .info{display:none}header .brand span{display:none}.card{padding-bottom:88px}}
+
+.menu{max-width:640px;width:100%}
+.lbl{font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin:12px 0 6px;font-weight:800}
+.seg.wrap{flex-wrap:wrap;justify-content:center}
+.desc{font-size:13.5px;color:var(--muted);margin:8px 0 0}
+.codebox{display:inline-block;font:800 22px/1.2 'Courier New',monospace;letter-spacing:2px;padding:8px 16px;border:2px dashed var(--accent);border-radius:12px;color:var(--accent);background:rgba(0,0,0,.08)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.mini{background:transparent;color:var(--ink);border:1.5px solid var(--btn);border-radius:10px;padding:8px 14px;font:800 14px 'Mulish',sans-serif;cursor:pointer}
+.mini:hover{background:var(--btn);color:var(--btntxt)}
+#codeIn{margin-top:10px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+#codeIn input{background:var(--inputbg);border:1.5px solid var(--inputbd);border-radius:10px;color:var(--ink);font:700 16px 'Courier New',monospace;padding:8px 12px;width:210px;text-transform:uppercase;outline:none}
+#codeErr{color:#ff7b7b;font-size:13px;font-weight:700}
+.paket{border-top:1px solid var(--line);margin-top:14px;padding-top:4px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:12px;overflow:auto}
+.sheet{background:var(--card);color:var(--ink);border-radius:16px;width:100%;max-width:780px;padding:14px 16px 22px;box-shadow:0 10px 40px rgba(0,0,0,.45);font-size:14px;text-align:left}
+.sheet-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.sheet-h b{font-size:18px}
+.x{background:transparent;border:0;color:var(--ink);font-size:22px;cursor:pointer;padding:2px 8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.chip{background:transparent;color:var(--muted);border:1.5px solid var(--line);border-radius:999px;padding:5px 13px;font:800 13px 'Mulish',sans-serif;cursor:pointer}
+.chip.on{background:var(--btn);border-color:var(--btn);color:var(--btntxt)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:10px 0}
+.st{background:rgba(0,0,0,.14);border-radius:10px;padding:8px 10px;text-align:center}
+.st b{display:block;font-size:19px;color:var(--accent)}.st span{font-size:11.5px;color:var(--muted)}
+.sec{margin:16px 0 6px;font-weight:800;font-size:13px;letter-spacing:.6px;text-transform:uppercase;color:var(--accent)}
+.sub{font-size:12.5px;color:var(--muted);margin:2px 0 8px}
+.bar{display:flex;height:26px;border-radius:8px;overflow:hidden;font-size:11.5px;font-weight:800;color:#06222f}
+.bar div{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+table.mx{border-collapse:collapse;width:100%;font-size:12.5px;margin:4px 0}
+table.mx th,table.mx td{padding:4px 3px;border:1px solid rgba(128,128,128,.25);text-align:center}
+table.mx th{color:var(--muted);font-weight:800}
+table.mx td.k{text-align:left;font-weight:800;white-space:nowrap;padding-left:6px}
+.digs{display:flex;gap:6px;align-items:flex-end;height:86px}
+.digs div{flex:1;text-align:center;font-size:11.5px}
+.digs i{display:block;background:var(--accent);border-radius:4px 4px 0 0;min-height:2px}
+.chk{list-style:none;padding:0;margin:4px 0}
+.chk li{padding:5px 0;border-bottom:1px solid rgba(128,128,128,.2);font-size:13px}
+.chk b{color:#3ddc6b;margin-right:6px}.chk b.no{color:#ff7b7b}
+.chk span{display:block;color:var(--muted);font-size:12px;margin-left:18px}
+.how{margin:6px 0;padding-left:18px;font-size:13px;line-height:1.5}
+.qrow{display:flex;gap:8px;align-items:baseline;padding:5px 2px;border-bottom:1px solid rgba(128,128,128,.2);font-size:13.5px}
+.qrow .no{width:30px;color:var(--muted);flex:none;text-align:right}
+.qrow .ex{font-family:'Courier New',monospace;font-weight:700;flex:1}
+.qrow .f{color:var(--muted);font-size:11.5px}
+.qrow.bad{background:rgba(255,90,90,.13)}.qrow.ok .ex::before{content:'✓ ';color:#3ddc6b}.qrow.bad .ex::before{content:'✗ ';color:#ff7b7b}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.ins{background:rgba(61,198,240,.12);border-left:4px solid var(--accent);padding:8px 12px;border-radius:6px;margin:6px 0;font-size:13.5px;text-align:left}
+.rep{max-width:640px;width:100%;margin-top:6px;text-align:left}
+.rep table{width:100%;font-size:13.5px}
+@media(max-width:560px){.sheet{padding:12px 10px 18px}.codebox{font-size:18px}}
+</style>
+</head><body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="4" width="26" height="24" rx="3" fill="none" stroke="#fff" stroke-width="2.4"/><line x1="8" y1="4" x2="8" y2="28" stroke="#fff" stroke-width="2"/><line x1="16" y1="4" x2="16" y2="28" stroke="#fff" stroke-width="2"/><line x1="24" y1="4" x2="24" y2="28" stroke="#fff" stroke-width="2"/><line x1="3" y1="12" x2="29" y2="12" stroke="#fff" stroke-width="2"/><circle cx="8" cy="8" r="2.6" fill="#fff"/><circle cx="16" cy="8" r="2.6" fill="#fff"/><circle cx="24" cy="8" r="2.6" fill="#fff"/><circle cx="8" cy="17" r="2.4" fill="#fff"/><circle cx="8" cy="23" r="2.4" fill="#fff"/><circle cx="16" cy="17" r="2.4" fill="#fff"/><circle cx="16" cy="23" r="2.4" fill="#fff"/><circle cx="24" cy="20" r="2.4" fill="#fff"/></svg>
+    <span>Latihan Sempoa</span>
+  </div>
+  <div class="t" id="title">PAKET / SESI 1</div>
+  <div class="r"><span class="info" id="hdrR">3 Sesi</span><button id="themeBtn" type="button" title="Ganti tema">◐ Tema</button></div>
+</header>
+<main>
+  <div class="card" id="card">
+    <div class="counter hide" id="counter"></div>
+    <div class="timer hide" id="timer">3:00</div>
+
+    <div id="idle" class="msg menu">
+      <div class="dots" id="dots"></div>
+      <div id="chooser">
+        <div class="lbl">Jumlah sesi</div>
+        <div class="seg" id="seg"><button data-n="3" class="on">3 Sesi</button><button data-n="4">4 Sesi</button><button data-n="5">5 Sesi</button></div>
+        <div class="lbl">Mode kesulitan</div>
+        <div class="seg wrap" id="segm"><button data-m="bertahap" class="on">Mudah → Sulit</button><button data-m="campur">Campur</button><button data-m="sulit">Sulit</button><button data-m="level">Pilih Level</button></div>
+        <div id="lvWrap" class="hide">
+          <div class="lbl">Level soal</div>
+          <div class="seg wrap" id="segl"><button data-l="1">1 Dasar</button><button data-l="2">2 Foundation</button><button data-l="3" class="on">3 Menengah</button><button data-l="4">4 Lanjut</button><button data-l="5">5 Kompetisi</button></div>
+        </div>
+        <p id="modeDesc" class="desc"></p>
+        <div class="paket">
+          <div class="lbl">Paket soal</div>
+          <div class="codebox" id="codeTxt">—</div>
+          <div class="btns">
+            <button class="mini" id="reroll" type="button">🔀 Acak Ulang Soal</button>
+            <button class="mini" id="useCode" type="button">⌨ Pakai Kode</button>
+            <button class="mini" id="anaBtn" type="button">📊 Analisis Paket</button>
+          </div>
+          <div id="codeIn" class="hide"><input id="codeField" placeholder="mis. 3B-K7Q2-9XMA" autocomplete="off" spellcheck="false"><button class="mini" id="codeOk" type="button">Terapkan</button><span id="codeErr"></span></div>
+          <p id="pktInfo" class="desc"></p>
+        </div>
+      </div>
+      <h2 id="idleH">Sesi 1</h2>
+      <p id="idleP"></p>
+      <button class="btn" id="startBtn">Start</button>
+    </div>
+
+    <div id="count" class="big hide"></div>
+
+    <div id="quiz" class="hide" style="width:100%;text-align:center">
+      <div class="nums"><div class="wrap" id="nums"></div></div>
+    </div>
+
+    <div class="row hide" id="row">
+      <input id="ans" type="text" inputmode="numeric" autocomplete="off" placeholder="Ketik jawabanmu">
+      <button id="send">KIRIM ➤</button>
+    </div>
+
+    <div id="result" class="msg hide"></div>
+  </div>
+</main>
+<div class="copy">Latihan mandiri pola sempoa · soal disusun dengan simulasi manik atas–bawah (teman kecil, teman besar, teman campuran)</div>
+<div class="ver">versi 2.2 · Paket Kompetisi</div>
+
+<div id="modal" class="modal hide"><div class="sheet"><div class="sheet-h"><b id="mTitle"></b><button class="x" id="mClose" type="button" aria-label="Tutup">✕</button></div><div id="mBody"></div></div></div>
+<script>
+/*ENGINE-START*/
+const QCOUNT=80;
+let R=Math.random;
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function hashStr(s){let h=2166136261>>>0;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h>>>0}
+const rnd=(a,b)=>a+Math.floor(R()*(b-a+1));
+function wpick(items,ws){let t=0;for(const w of ws)t+=w;let r=R()*t;for(let i=0;i<items.length;i++){r-=ws[i];if(r<=0)return items[i]}return items[items.length-1]}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* ===== Model manik sempoa: rod satuan = manik atas h (0/1, bernilai 5) + manik bawah l (0..4) ===== */
+const canSub=(h,l,c)=>c<=4?l>=c:(h===1&&l>=c-5);
+const canAdd=(h,l,c)=>c<=4?l+c<=4:(h===0&&l+(c-5)<=4);
+function S(c,sg,d,b){return {c,sg,d,b:!!b,id:c+(sg>0?'+':'-')+d}}
+/* L=Langsung, K=Teman Kecil (via 5), B=Teman Besar (via 10), C=Teman Campuran (via 10 lalu via 5), b=pinjam puluhan */
+function step(u,d){
+  const h=u>=5?1:0,l=u%5,a=Math.abs(d);
+  if(d>0){
+    if(u+d>=10){const c=10-d;return canSub(h,l,c)?S('B',1,d):S('C',1,d)}
+    return canAdd(h,l,d)?S('L',1,d):S('K',1,d);
+  }
+  if(u-a>=0)return canSub(h,l,a)?S('L',-1,a):S('K',-1,a);
+  const c=10-a;return canAdd(h,l,c)?S('B',-1,a,true):S('C',-1,a,true);
+}
+function ftxt(id){
+  const c=id[0],sg=id[1],d=+id.slice(2),sn=sg==='+'?'+':'−';
+  if(c==='L')return `${sn}${d} langsung`;
+  if(c==='K')return sg==='+'?`+${d} = +5 −${5-d}`:`−${d} = −5 +${5-d}`;
+  if(c==='B')return sg==='+'?`+${d} = +10 −${10-d}`:`−${d} = −10 +${10-d}`;
+  return sg==='+'?`+${d} = +10 −${10-d} (−${10-d} = −5 +${d-5})`:`−${d} = −10 +${10-d} (+${10-d} = +5 −${d-5})`;
+}
+const CNAME={L:'Langsung',K:'Teman Kecil',B:'Teman Besar',C:'Teman Campuran'};
+
+/* ===== Lima level kompetisi ===== */
+const TIERS={
+ 1:{name:'Dasar',desc:'satu digit, 3 angka, teman kecil & besar dasar',p4:.15,two:0,minF:{2:1,3:1},minF2:{1:1,2:1,3:1},allowC:false,allowBorrow:false,reqC:0,reqB:0,max:15,w:{L:1,K:2,B:2,C:0},wNeg:1,wBorrow:1},
+ 2:{name:'Foundation',desc:'satu digit 3–4 angka, rumus teman kecil & besar (format contoh asli)',p4:.6,two:.32,minF:{2:1,3:2},minF2:{1:1,2:1,3:2},allowC:false,allowBorrow:true,reqC:0,reqB:.06,max:30,w:{L:1.5,K:2,B:2.6,C:0},wNeg:1.1,wBorrow:.3},
+ 3:{name:'Menengah',desc:'mulai ada angka dua digit, teman campuran, pinjam puluhan',p4:.7,two:.35,minF:{2:2,3:2},minF2:{1:1,2:1,3:2},allowC:true,allowBorrow:true,reqC:.18,reqB:.1,max:25,w:{L:.6,K:2,B:3,C:2},wNeg:1.4,wBorrow:1.5},
+ 4:{name:'Lanjut',desc:'dominan 4 angka dan dua digit, formula padat',p4:.85,two:.55,minF:{2:2,3:2},minF2:{1:1,2:1,3:2},allowC:true,allowBorrow:true,reqC:.35,reqB:.15,max:28,w:{L:.3,K:2,B:3,C:3},wNeg:1.5,wBorrow:2},
+ 5:{name:'Kompetisi',desc:'4 angka, semua langkah berformula, campuran & pinjam puluhan sering',p4:.9,two:.75,minF:{2:2,3:3},minF2:{1:1,2:1,3:2},allowC:true,allowBorrow:true,reqC:.5,reqB:.2,max:30,w:{L:.15,K:2,B:3,C:4},wNeg:1.6,wBorrow:2.5}
+};
+const DWT={L:.25,K:1,B:1.6,C:3};
+const DIGW=[0,1,1,1,1,1.4,1,1,1,1];     // digit 5 (manik atas) diberi bobot lebih, seperti contoh asli
+
+function fin(t,a,steps,two,tier){
+  const fid=steps.filter(s=>s.c!=='L').map(s=>s.id);
+  let D=0;steps.forEach(s=>{D+=DWT[s.c]+(s.b?.7:0)});D+=(t.length-3)*.5+(two?.6:0);
+  const digs=[];t.forEach(x=>{const v=Math.abs(x);if(v>=10){digs.push(Math.floor(v/10),v%10)}else digs.push(v)});
+  const cats=[];
+  if(steps.some(s=>s.c==='K'))cats.push('Teman Kecil');
+  if(steps.some(s=>s.c==='B'))cats.push('Teman Besar');
+  if(steps.some(s=>s.c==='C'))cats.push('Teman Campuran');
+  if(steps.some(s=>s.b))cats.push('Pinjam Puluhan');
+  if(two)cats.push('Dua Digit');
+  if(!fid.length)cats.push('Langsung');
+  return {t,a,rows:t.length,two,steps,fid,sig:steps.map(s=>s.c).join(''),D,digs,cats,tier};
+}
+
+/* ===== Kandidat soal satu digit ===== */
+function candSingle(sp,rows,slot,relax,tier){
+  const nSteps=rows-1;
+  const minF=relax>=3?0:Math.max(0,sp.minF[nSteps]-(relax>=2?1:0));
+  const t=[rnd(1,9)];let s=t[0];const st=[];
+  for(let i=1;i<rows;i++){
+    const prev=t[i-1],opts=[],ws=[];
+    for(let d=-9;d<=9;d++){
+      if(!d||d===-prev)continue;
+      const n=s+d;if(n<0||n>sp.max)continue;
+      if(i>=2&&d===prev&&d===t[i-2])continue;
+      const info=step(s%10,d);
+      if(info.c==='C'&&!sp.allowC)continue;
+      if(info.b&&!sp.allowBorrow)continue;
+      let w=sp.w[info.c];if(info.b)w*=sp.wBorrow;if(d<0)w*=sp.wNeg;
+      if(relax<1&&slot.reqC&&info.c==='C')w*=6;
+      if(relax<1&&slot.reqB&&info.b)w*=6;
+      if(w<=0)continue;
+      opts.push(d);ws.push(w);
+    }
+    if(!opts.length)return null;
+    const d=wpick(opts,ws);st.push(step(s%10,d));t.push(d);s+=d;
+  }
+  if(s<1)return null;
+  if(st.filter(x=>x.c!=='L').length<minF)return null;
+  if(relax<1&&slot.reqC&&!st.some(x=>x.c==='C'))return null;
+  if(relax<1&&slot.reqB&&!st.some(x=>x.b))return null;
+  return fin(t,s,st,false,tier);
+}
+/* ===== Kandidat soal dua digit: satu angka dua digit di awal / tengah / akhir (2–4 angka).
+   Kolom satuan berjalan 1–9 tanpa lintas puluhan; angka puluhan hanya "ikut" ===== */
+/* Lintas puluhan (Level 3+): jumlah berjalan penuh 1–99; satu angka dua digit; langkah dinilai pada kolom satuan */
+function candCross(sp,rows,slot,relax,tier){
+  const nSteps=rows-1,p=R()<.4?0:rnd(1,rows-1);
+  const mk=()=>{const u=rnd(1,9);return rnd(1,9)*10+u};
+  const t=[p===0?mk():rnd(1,9)];let s=t[0];const st=[];let cr=0;
+  for(let i=1;i<rows;i++){
+    const opts=[],ws=[],prev=t[i-1];
+    const cand=i===p?[...Array(99).keys()].filter(x=>x>=10&&x%10).flatMap(x=>[x,-x]):[...Array(19).keys()].map(x=>x-9).filter(x=>x);
+    for(const d of cand){
+      if(d===-prev||s+d<1||s+d>99)continue;
+      const du=Math.sign(d)*(Math.abs(d)%10);if(!du)continue;
+      const info=step(s%10,du);
+      if(info.c==='C'&&!sp.allowC)continue;
+      let w=sp.w[info.c]*(i===p&&d<0?.4:1);if(d<0)w*=sp.wNeg;
+      if((du>0&&s%10+du>=10)||(du<0&&s%10+du<0))w*=4;
+      if(w<=0)continue;opts.push(d);ws.push(w);
+    }
+    if(!opts.length)return null;
+    const d=wpick(opts,ws),du=Math.sign(d)*(Math.abs(d)%10);
+    if((du>0&&s%10+du>=10)||(du<0&&s%10+du<0))cr++;
+    st.push(step(s%10,du));t.push(d);s+=d;
+  }
+  if(!cr&&relax<2)return null;
+  if(st.filter(x=>x.c!=='L').length<Math.max(1,(sp.minF2[nSteps]||1)-(relax>=2?1:0)))return null;
+  const q=fin(t,s,st,true,tier);q.cross=true;q.cats.push('Lintas Puluhan');return q;
+}
+function candTwo(sp,rows,slot,relax,tier){
+  if(tier>=3&&relax<3&&R()<(tier===3?.35:tier===4?.5:.6))return candCross(sp,rows,slot,relax,tier);
+  const nSteps=rows-1;
+  const minF=relax>=3?0:Math.max(0,(sp.minF2[nSteps]||1)-(relax>=2?1:0));
+  let p;
+  if(rows===2)p=R()<.62?0:1;
+  else{const r=R();p=r<.42?0:r<.72?rows-1:rnd(1,rows-2)}
+  const tens=rnd(1,9);let u=rnd(1,9);
+  const t=[p===0?tens*10+u:u],st=[];
+  for(let i=1;i<=nSteps;i++){
+    const opts=[],ws=[],pv=t[i-1];
+    for(let d=(i===p?1:-9);d<=9;d++){
+      if(!d)continue;
+      if(Math.abs(pv)<10&&d===-pv)continue;
+      const n=u+d;if(n<1||n>9)continue;
+      if(i>=2&&d===t[i-1]%10&&d===t[i-2]%10&&d>0)continue;
+      const info=step(u,d);let w=sp.w[info.c];if(d<0)w*=sp.wNeg;if(w<=0)w=.1;
+      opts.push(d);ws.push(w);
+    }
+    if(!opts.length)return null;
+    const d=wpick(opts,ws);st.push(step(u,d));t.push(i===p?tens*10+d:d);u+=d;
+  }
+  if(st.filter(x=>x.c!=='L').length<minF)return null;
+  return fin(t,tens*10+u,st,true,tier);
+}
+
+/* ===== Verifikasi independen setiap soal (tidak memakai data kandidat) ===== */
+function verifyQ(q){
+  const t=q.t;
+  if(t.some(x=>x===0||Math.abs(x)>99))return false;
+  for(let i=1;i<t.length;i++)if(t[i]===-t[i-1])return false;
+  if(!q.two){
+    let s=t[0];if(s<1||s>9)return false;
+    for(let i=1;i<t.length;i++){const st=step(s%10,t[i]);if(st.id!==q.steps[i-1].id)return false;s+=t[i];if(s<0)return false}
+    return s===q.a&&s>=1;
+  }
+  if(q.cross){
+    let s=t[0];if(s<1||s>99||t.filter(x=>Math.abs(x)>=10).length!==1||q.steps.length!==t.length-1)return false;
+    for(let i=1;i<t.length;i++){const du=Math.sign(t[i])*(Math.abs(t[i])%10);if(!du)return false;const st=step(s%10,du);if(st.id!==q.steps[i-1].id)return false;s+=t[i];if(s<1||s>99)return false}
+    return s===q.a;
+  }
+  const big=t.map((x,i)=>Math.abs(x)>=10?i:-1).filter(i=>i>=0);
+  if(big.length!==1)return false;
+  const p=big[0],tens=Math.floor(t[p]/10);
+  if(t[p]<10||tens<1||t[p]%10<1)return false;
+  let u=t[0]%10;if(u<1)return false;
+  for(let i=1;i<t.length;i++){
+    const d=i===p?t[i]%10:t[i];
+    const st=step(u,d);if(st.id!==q.steps[i-1].id)return false;
+    u+=d;if(u<1||u>9)return false;
+  }
+  return q.a===tens*10+u&&q.steps.length===t.length-1;
+}
+
+/* ===== Rakitan satu sesi (80 soal) berbasis blueprint & penyeimbang paket ===== */
+function scoreCand(q,ctx){
+  let sc=0;
+  for(const id of q.fid)sc+=3/(1+(ctx.f[id]||0));
+  let avg=0;for(let d=1;d<=9;d++)avg+=ctx.dig[d]/DIGW[d];avg/=9;
+  for(const dg of q.digs){const r=ctx.dig[dg]/DIGW[dg];sc+=2.6*(avg-r)/(avg+3)}
+  sc-=1.2*(ctx.ans[q.a]||0);
+  sc-=.4*(ctx.sig[q.sig]||0);
+  if(q.a%10===0)sc+=.5;else if(q.a%5===0)sc+=.35;
+  sc+=R()*.3;
+  return sc;
+}
+function makeCands(slot,K,ctx){
+  const sp=TIERS[slot.tier];
+  for(let relax=0;relax<4;relax++){
+    const out=[];let att=0;
+    while(out.length<K&&att<160*(1+relax)){
+      att++;
+      const q=slot.two?candTwo(sp,slot.rows,slot,relax,slot.tier):candSingle(sp,slot.rows,slot,relax,slot.tier);
+      if(!q||ctx.seen.has(q.t.join()))continue;
+      if(!verifyQ(q))continue;
+      out.push(q);
+    }
+    if(out.length)return out;
+  }
+  return [];
+}
+function buildSession(plan){
+  const slots=plan.map(t=>({tier:t}));
+  const byTier={};slots.forEach(s=>(byTier[s.tier]=byTier[s.tier]||[]).push(s));
+  for(const tk in byTier){
+    const g=shuffle(byTier[tk]),sp=TIERS[tk];
+    const nTwo=Math.round(sp.two*g.length);
+    g.forEach((s,i)=>s.two=i<nTwo);
+    const twos=g.filter(s=>s.two),sing0=g.filter(s=>!s.two);
+    const n4=Math.round(sp.p4*sing0.length);
+    shuffle(sing0).forEach((s,i)=>s.rows=i<n4?4:3);
+    const share2=tk<=2?.45:tk==3?.25:.12,n2=Math.round(share2*twos.length);
+    const rest=twos.length-n2,n4t=tk>=4?Math.round((tk==4?.35:.5)*rest):(tk==3?Math.round(.3*rest):0);
+    shuffle(twos).forEach((s,i)=>s.rows=i<n2?2:i<n2+n4t?4:3);
+    const singles=g.filter(s=>!s.two);
+    const nC=Math.round(sp.reqC*singles.length),nB=Math.round(sp.reqB*singles.length);
+    shuffle(singles).forEach((s,i)=>s.reqC=i<nC&&s.rows>=3);
+    shuffle(singles).forEach((s,i)=>s.reqB=i<nB&&s.rows>=3);
+  }
+  const ctx={dig:Array(10).fill(0),f:{},ans:{},sig:{},seen:new Set()};
+  const out=[];
+  for(const s of shuffle(slots)){
+    let cands=makeCands(s,16,ctx);
+    if(!cands.length){const q=candSingle(TIERS[2],3,{},3,s.tier)||candSingle(TIERS[1],3,{},3,s.tier);cands=[q]}
+    let best=null,bs=-1e9;
+    for(const q of cands){const sc=scoreCand(q,ctx);if(sc>bs){bs=sc;best=q}}
+    best.slotTier=s.tier;
+    ctx.seen.add(best.t.join());
+    for(const id of best.fid)ctx.f[id]=(ctx.f[id]||0)+1;
+    for(const dg of best.digs)ctx.dig[dg]++;
+    ctx.ans[best.a]=(ctx.ans[best.a]||0)+1;
+    ctx.sig[best.sig]=(ctx.sig[best.sig]||0)+1;
+    out.push(best);
+  }
+  return out;
+}
+/* ===== Urutan: kurva kesulitan bergelombang (ramp) atau acak, tanpa soal kembar berdampingan ===== */
+function arrange(qs,kind){
+  let pool;
+  if(kind==='acak')pool=shuffle(qs);
+  else pool=qs.map(q=>({q,k:q.D+(R()-.5)*1.1})).sort((x,y)=>x.k-y.k).map(o=>o.q);
+  const bad=(x,y)=>x.a===y.a||(x.t[0]===y.t[0]&&x.t[1]===y.t[1])||(x.sig===y.sig&&x.fid.join()===y.fid.join());
+  // susun dengan jendela: ambil soal terdekat dalam urutan yang tidak bentrok dengan soal sebelumnya
+  const a=[];
+  while(pool.length){
+    const last=a[a.length-1];let idx=0;
+    if(last){idx=pool.findIndex((q,i)=>i<14&&!bad(last,q));if(idx<0)idx=pool.findIndex(q=>!bad(last,q));if(idx<0)idx=0}
+    a.push(pool.splice(idx,1)[0]);
+  }
+  // perbaikan akhir: tukar posisi (jarak bebas) bila masih ada pasangan bentrok
+  const conf=k=>(k>0&&bad(a[k-1],a[k])?1:0)+(k+1<a.length&&bad(a[k],a[k+1])?1:0);
+  for(let pass=0;pass<4;pass++){
+    let changed=false;
+    for(let i=1;i<a.length;i++){
+      if(!bad(a[i-1],a[i]))continue;
+      for(let d=1;d<a.length&&!(i-d<0&&i+d>=a.length);d++){
+        let done=false;
+        for(const j of [i+d,i-d]){
+          if(j<0||j>=a.length)continue;
+          const before=conf(i)+conf(j);
+          [a[i],a[j]]=[a[j],a[i]];
+          if(conf(i)+conf(j)<before){done=true;changed=true;break}
+          [a[i],a[j]]=[a[j],a[i]];
+        }
+        if(done)break;
+      }
+    }
+    if(!changed)break;
+  }
+  return a;
+}
+/* ===== Analisis mutu paket ===== */
+function feasibleIds(tier){
+  const sp=TIERS[tier],set=new Set();
+  for(let u=0;u<=9;u++)for(let d=-9;d<=9;d++){
+    if(!d)continue;const st=step(u,d);
+    if(st.c==='L')continue;if(st.c==='C'&&!sp.allowC)continue;if(st.b&&!sp.allowBorrow)continue;
+    set.add(st.id);
+  }
+  return set;
+}
+function analyze(qs,plan,kind){
+  const an={n:qs.length,two:0,rows:{2:0,3:0,4:0},cls:{L:0,K:0,B:0,C:0},borrow:0,f:{},l:{},dig:Array(10).fill(0),ans:{},curve:qs.map(q=>q.D),
+    fPerQ:0,avgD:0,tiers:{}};
+  let ftot=0,steps=0;
+  qs.forEach(q=>{
+    if(q.two)an.two++;an.rows[q.rows]=(an.rows[q.rows]||0)+1;
+    q.steps.forEach(s=>{an.cls[s.c]++;steps++;if(s.b)an.borrow++;if(s.c==='L')an.l[s.id]=(an.l[s.id]||0)+1;else{an.f[s.id]=(an.f[s.id]||0)+1;ftot++}});
+    q.digs.forEach(d=>an.dig[d]++);an.ans[q.a]=(an.ans[q.a]||0)+1;an.avgD+=q.D;
+    an.tiers[q.slotTier]=(an.tiers[q.slotTier]||0)+1;
+  });
+  an.fPerQ=ftot/qs.length;an.avgD/=qs.length;an.steps=steps;an.formulaPct=steps?ftot/steps:0;
+  const feas=new Set();Object.keys(an.tiers).forEach(t=>feasibleIds(+t).forEach(i=>feas.add(i)));
+  an.feas=feas;let cov=0;feas.forEach(i=>{if(an.f[i])cov++});an.cover=cov;an.coverPct=cov/feas.size;
+  const checks=[];
+  const allOk=qs.every(verifyQ);
+  checks.push({ok:allOk,t:'Verifikasi ulang tiap soal dengan simulasi manik',d:allOk?`${qs.length}/${qs.length} soal lolos: total berjalan tidak pernah negatif, kunci cocok`:'ada soal gagal'});
+  const uniq=new Set(qs.map(q=>q.t.join())).size===qs.length;
+  checks.push({ok:uniq,t:'Tidak ada soal kembar',d:`${new Set(qs.map(q=>q.t.join())).size} soal unik dari ${qs.length}`});
+  let adj=0;for(let i=1;i<qs.length;i++)if(qs[i].a===qs[i-1].a)adj++;
+  checks.push({ok:adj===0,t:'Tidak ada dua soal berurutan dengan jawaban sama',d:adj?`${adj} pasangan`:'0 pasangan'});
+  const noCancel=qs.every(q=>q.t.every((x,i)=>i===0||x!==-q.t[i-1]));
+  checks.push({ok:noCancel,t:'Tidak ada angka yang saling meniadakan (mis. 4, −4)',d:noCancel?'bersih':'ada yang ditemukan'});
+  const minNeed=qs.filter(q=>{const sp=TIERS[q.slotTier];const ns=q.rows-1;const need=q.two?(sp.minF2[ns]||0):(sp.minF[ns]||0);return q.fid.length>=need-0}).length;
+  checks.push({ok:minNeed>=qs.length*.97,t:'Kepadatan rumus sesuai blueprint level',d:`${minNeed}/${qs.length} soal memenuhi kuota minimal rumus`});
+  checks.push({ok:an.coverPct>=.8,t:'Cakupan rumus (teman kecil/besar/campuran)',d:`${cov} dari ${feas.size} rumus yang mungkin pada level ini muncul (${Math.round(an.coverPct*100)}%)`});
+  const tot=an.dig.slice(1).reduce((a,b)=>a+b,0),sw=DIGW.slice(1).reduce((a,b)=>a+b,0);
+  let worst=0;for(let d=1;d<=9;d++){const e=tot*DIGW[d]/sw;worst=Math.max(worst,Math.abs(an.dig[d]-e)/e)}
+  an.digDev=worst;
+  checks.push({ok:worst<=.4,t:'Keseimbangan sebaran digit 1–9 (digit 5 diberi bobot lebih)',d:`simpangan terbesar ${Math.round(worst*100)}% dari target`});
+  if(kind==='ramp'){
+    const e=qs.slice(0,10).reduce((a,q)=>a+q.D,0)/10,l=qs.slice(-10).reduce((a,q)=>a+q.D,0)/10;
+    checks.push({ok:l>e,t:'Kurva kesulitan naik bertahap (pemanasan → puncak)',d:`10 soal awal ${e.toFixed(1)} → 10 soal akhir ${l.toFixed(1)}`});
+  }else checks.push({ok:true,t:'Urutan diacak merata (mode Campur)',d:'tanpa tanjakan, tingkat bergantian'});
+  an.checks=checks;an.pass=checks.filter(c=>c.ok).length;
+  return an;
+}
+/*ENGINE-END*/
+
+/*APP-START*/
+const $=id=>document.getElementById(id);
+const DURATION=180,TARGET=DURATION/QCOUNT;
+let SESSIONS=3,MODE='bertahap',LVL=3;
+const CROCK='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+const MODE_LABEL={bertahap:'Mudah → Sulit',campur:'Campur',sulit:'Sulit',level:'Pilih Level'};
+const MODE_DESC={
+ bertahap:'Sesi 1 berupa pemanasan (Dasar), tanjakan naik tiap sesi sampai sesi terakhir level Kompetisi.',
+ campur:'Setiap sesi memuat kelima level (16 soal per level) dalam urutan acak, melatih kesiapan berpindah pola.',
+ sulit:'Seluruh sesi level Lanjut–Kompetisi: dominan 4 angka, dua digit, teman campuran dan pinjam puluhan.',
+ level:'Seluruh sesi memakai satu level yang kamu pilih, dengan urutan bergelombang dari ringan ke berat.'};
+const LV_NAME={1:'Dasar',2:'Foundation',3:'Menengah',4:'Lanjut',5:'Kompetisi'};
+let body=newBody(),PK=null,SEED='';
+function newBody(){let s='';for(let i=0;i<8;i++)s+=CROCK[Math.floor(Math.random()*32)];return s}
+function modeChar(){return MODE==='bertahap'?'B':MODE==='campur'?'C':MODE==='sulit'?'S':String(LVL)}
+function codeStr(){const b=body;return `${SESSIONS}${modeChar()}-${b.slice(0,4)}-${b.slice(4)}`}
+function planFor(si){
+  const n=SESSIONS;let plan=[];
+  if(MODE==='bertahap'){const f=n>1?si/(n-1):1,t=1+Math.round(f*4);
+    for(let i=0;i<QCOUNT;i++)plan.push(i<QCOUNT*.78?t:(t>1?t-1:t+1));}
+  else if(MODE==='campur'){for(let t=1;t<=5;t++)for(let i=0;i<16;i++)plan.push(t)}
+  else if(MODE==='sulit'){for(let i=0;i<32;i++)plan.push(4);for(let i=0;i<48;i++)plan.push(5)}
+  else for(let i=0;i<QCOUNT;i++)plan.push(LVL);
+  return plan;
+}
+function sessLabel(si){
+  if(MODE==='campur')return 'Campuran Level 1–5';
+  if(MODE==='sulit')return 'Lanjut + Kompetisi';
+  const t=MODE==='level'?LVL:1+Math.round((SESSIONS>1?si/(SESSIONS-1):1)*4);
+  return `Level ${t} · ${LV_NAME[t]}`;
+}
+function buildPacket(){
+  SEED=codeStr();R=mulberry32(hashStr(SEED));
+  const t0=performance.now(),kind=MODE==='campur'?'acak':'ramp',sess=[];
+  for(let si=0;si<SESSIONS;si++){
+    const plan=planFor(si);
+    const qs=arrange(buildSession(plan),kind);
+    sess.push({qs,an:analyze(qs,plan,kind),label:sessLabel(si),kind});
+  }
+  R=Math.random;
+  PK={code:SEED,sess,ms:Math.round(performance.now()-t0)};
+}
+/* ---------- state ---------- */
+let session=0,qs=[],idx=0,tick=null,endAt=0,running=false,qStart=0;
+let log=[],results=[];
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const qtxt=q=>q.t.map(n=>n<0?'−'+Math.abs(n):n).join(' ');
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function dots(){$('dots').innerHTML=Array.from({length:SESSIONS},(_,i)=>`<span class="${i<results.length?'done':i===session?'on':''}"></span>`).join('')}
+function show(...ids){['idle','count','quiz','row','result','counter','timer'].forEach(i=>$(i).classList.toggle('hide',!ids.includes(i)))}
+function syncUI(){
+  [...$('seg').children].forEach(b=>b.classList.toggle('on',+b.dataset.n===SESSIONS));
+  [...$('segm').children].forEach(b=>b.classList.toggle('on',b.dataset.m===MODE));
+  [...$('segl').children].forEach(b=>b.classList.toggle('on',+b.dataset.l===LVL));
+  $('lvWrap').classList.toggle('hide',MODE!=='level');
+}
+function refreshPacket(){
+  buildPacket();syncUI();
+  $('codeTxt').textContent=PK.code;
+  $('modeDesc').textContent=MODE_DESC[MODE];
+  const all=PK.sess.flatMap(s=>s.qs),st=PK.sess.reduce((a,s)=>a+s.an.steps,0),f=PK.sess.reduce((a,s)=>a+s.an.formulaPct*s.an.steps,0);
+  const pass=PK.sess.reduce((a,s)=>a+s.an.pass,0),tot=PK.sess.reduce((a,s)=>a+s.an.checks.length,0);
+  $('pktInfo').innerHTML=`${all.length} soal unik · ${Math.round(f/st*100)}% langkah berupa rumus · ${pass}/${tot} uji mutu lolos · disusun ${PK.ms} ms`;
+  idleScreen();
+}
+function idleScreen(){
+  show('idle');dots();
+  $('chooser').classList.toggle('hide',session!==0||results.length>0);
+  $('hdrR').textContent=`${SESSIONS} Sesi · ${MODE==='level'?'Level '+LVL:MODE_LABEL[MODE]}`;
+  $('title').textContent=`PAKET / SESI ${session+1}`;
+  $('idleH').textContent=`Sesi ${session+1} dari ${SESSIONS}`;
+  $('startBtn').textContent=session===0?'Start':`Start Sesi ${session+1}`;
+  $('idleP').innerHTML=`<b>${PK.sess[session].label}</b><br>80 soal · 3 menit. Setelah Start ada hitungan mundur 3-2-1, lalu soal langsung tampil.`;
+}
+/* ---------- jalannya sesi ---------- */
+function start(){
+  qs=PK.sess[session].qs;idx=0;log=log.filter(x=>x.s!==session);
+  show('count');let c=3;$('count').textContent=c;
+  const iv=setInterval(()=>{c--;if(c>0)$('count').textContent=c;else{clearInterval(iv);begin()}},1000);
+}
+function begin(){running=true;show('quiz','row','counter','timer');endAt=Date.now()+DURATION*1000;render();tickFn();tick=setInterval(tickFn,200);$('ans').focus()}
+function tickFn(){const left=Math.max(0,Math.ceil((endAt-Date.now())/1000));$('timer').textContent=fmt(left);$('timer').classList.toggle('low',left<=10);if(left<=0)finish()}
+function render(){
+  $('counter').textContent=`${idx+1} of ${QCOUNT}`;
+  $('nums').innerHTML=qs[idx].t.map(n=>`<span class="r"><span class="n">${n<0?'<b class="m">-</b>'+Math.abs(n):n}</span></span>`).join('');
+  $('ans').value='';qStart=Date.now();
+}
+function submit(){
+  if(!running)return;const v=$('ans').value.trim();if(v==='')return;
+  const n=parseInt(v,10);
+  log.push({s:session,i:idx,q:qs[idx],given:n,ok:n===qs[idx].a,ms:Date.now()-qStart});
+  idx++;if(idx>=QCOUNT){finish();return}
+  render();$('ans').focus();
+}
+function finish(){
+  if(!running)return;running=false;clearInterval(tick);
+  const L=log.filter(x=>x.s===session),used=Math.min(DURATION,Math.round(DURATION-(endAt-Date.now())/1000));
+  const c=L.filter(x=>x.ok).length;
+  results.push({s:session,answered:L.length,correct:c,wrong:L.length-c,unanswered:QCOUNT-L.length,used});
+  session++;showResult();
+}
+function showResult(){
+  const r=results[results.length-1],last=results.length===SESSIONS;
+  show('result');dots();
+  $('title').textContent=`PAKET / SESI ${r.s+1} SELESAI`;
+  const acc=r.answered?Math.round(r.correct/r.answered*100):0;
+  let h=`<h2>${r.used>=DURATION?'Waktu habis – soal ditutup':'Semua 80 soal terjawab'}</h2><div class="score">${r.correct} / ${QCOUNT}</div>
+  <p>Dijawab ${r.answered} · Benar ${r.correct} · Salah ${r.wrong} · Belum dijawab ${r.unanswered} · Akurasi ${acc}%</p>
+  <div class="btns"><button class="mini" id="rev">📝 Tinjau Jawaban</button></div>`;
+  h+=last?`<button class="btn" id="rap">Lihat Rapor Latihan</button>`:`<button class="btn" id="next">Start Sesi ${session+1}</button>`;
+  $('result').innerHTML=h;
+  $('rev').onclick=()=>review(r.s);
+  if(last)$('rap').onclick=rapor;else $('next').onclick=()=>{idleScreen();start()};
+}
+/* ---------- modal ---------- */
+function openM(t,h){$('mTitle').textContent=t;$('mBody').innerHTML=h;$('modal').classList.remove('hide');$('modal').scrollTop=0}
+function closeM(){$('modal').classList.add('hide')}
+$('mClose').onclick=closeM;$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeM()});
+function review(si){
+  const L=log.filter(x=>x.s===si),by={};L.forEach(x=>by[x.i]=x);
+  let h='<div class="sub">Soal salah ditandai merah. Soal yang tidak sempat dijawab ditampilkan abu-abu.</div>';
+  PK.sess[si].qs.forEach((q,i)=>{const x=by[i];
+    const cls=x?(x.ok?'ok':'bad'):'';
+    const ans=x?(x.ok?`= ${q.a}`:`jawabanmu ${x.given} · benar ${q.a}`):`kunci ${q.a} (tidak sempat)`;
+    h+=`<div class="qrow ${cls}" ${x?'':'style="opacity:.55"'}><span class="no">${i+1}</span><span class="ex">${qtxt(q)}</span><span class="f">${ans}${x?' · '+(x.ms/1000).toFixed(1)+'s':''}</span></div>`});
+  openM(`Tinjau Sesi ${si+1}`,h);
+}
+/* ---------- rapor ---------- */
+const CATS=[['K','Teman Kecil'],['B','Teman Besar'],['C','Teman Campuran'],['P','Pinjam Puluhan'],['D','Dua Digit'],['L','Langsung saja']];
+function catsOf(q){
+  const s=new Set();let f=false;
+  q.steps.forEach(x=>{if(x.c!=='L'){s.add(x.c);f=true}if(x.b)s.add('P')});
+  if(q.two)s.add('D');if(!f)s.add('L');return s;
+}
+function rapor(){
+  const A=log,tot=A.length,ok=A.filter(x=>x.ok).length;
+  const avg=tot?A.reduce((a,x)=>a+x.ms,0)/tot/1000:0;
+  let h=`<div class="stats"><div class="st"><b>${ok}</b><span>benar dari ${tot} dijawab</span></div><div class="st"><b>${tot?Math.round(ok/tot*100):0}%</b><span>akurasi</span></div><div class="st"><b>${avg.toFixed(2)}s</b><span>rata-rata / soal</span></div><div class="st"><b>${(SESSIONS*QCOUNT)-tot}</b><span>tidak sempat</span></div></div>`;
+  h+=`<div class="sec">Per kategori pola</div><div class="sub">Target tempo kompetisi ≈ ${TARGET.toFixed(2)} detik/soal (80 soal dalam 3 menit).</div><table class="mx"><tr><th>Kategori</th><th>Soal</th><th>Akurasi</th><th>Waktu rata-rata</th></tr>`;
+  const stat={};
+  CATS.forEach(([k,n])=>{const L=A.filter(x=>catsOf(x.q).has(k));if(!L.length)return;const o=L.filter(x=>x.ok).length,a=L.reduce((s,x)=>s+x.ms,0)/L.length/1000;stat[k]={n,len:L.length,acc:o/L.length,t:a};
+    h+=`<tr><td class="k">${n}</td><td>${L.length}</td><td style="color:${o/L.length<.8?'#ff7b7b':'inherit'}">${Math.round(o/L.length*100)}%</td><td style="color:${a>TARGET*1.25?'#ffb347':'inherit'}">${a.toFixed(2)}s</td></tr>`});
+  h+='</table>';
+  // rumus terlemah
+  const fm={};A.forEach(x=>{const seen=new Set(x.q.fid);seen.forEach(id=>{const o=fm[id]=fm[id]||{n:0,bad:0,ms:0};o.n++;if(!x.ok)o.bad++;o.ms+=x.ms})});
+  const wk=Object.entries(fm).filter(([,o])=>o.n>=4).map(([id,o])=>({id,n:o.n,err:o.bad/o.n,t:o.ms/o.n/1000})).sort((a,b)=>b.err-a.err||b.t-a.t).slice(0,5);
+  if(wk.length){h+=`<div class="sec">Rumus yang perlu diasah</div><table class="mx"><tr><th>Rumus</th><th>Muncul</th><th>Salah</th><th>Waktu</th></tr>`+
+    wk.map(w=>`<tr><td class="k">${esc(ftxt(w.id))}</td><td>${w.n}</td><td>${Math.round(w.err*100)}%</td><td>${w.t.toFixed(2)}s</td></tr>`).join('')+'</table>'}
+  // saran
+  const adv=[];
+  const worstAcc=Object.values(stat).filter(x=>x.len>=8).sort((a,b)=>a.acc-b.acc)[0];
+  const slow=Object.values(stat).filter(x=>x.len>=8).sort((a,b)=>b.t-a.t)[0];
+  if(worstAcc&&worstAcc.acc<.9)adv.push(`Ketelitian terendah ada di <b>${worstAcc.n}</b> (${Math.round(worstAcc.acc*100)}%). Latih kategori ini dengan mode Pilih Level yang lebih rendah sampai akurasi ≥ 95%.`);
+  if(slow&&slow.t>TARGET)adv.push(`Kategori paling lambat: <b>${slow.n}</b> (${slow.t.toFixed(2)} s/soal, target ${TARGET.toFixed(2)} s). Kecepatan naik setelah rumusnya otomatis di jari, bukan dihitung.`);
+  if(avg>TARGET*1.2)adv.push('Tempo rata-rata di atas target kompetisi. Utamakan akurasi dulu, lalu naikkan kecepatan bertahap.');
+  else if(tot&&ok/tot>=.95)adv.push('Akurasi dan tempo sudah dekat standar kompetisi. Coba level lebih tinggi atau paket baru.');
+  if(!adv.length)adv.push('Hasil seimbang. Ulangi paket yang sama untuk mengukur peningkatan, lalu ganti ke paket baru.');
+  h+=`<div class="sec">Catatan latihan</div>`+adv.map(a=>`<div class="ins">${a}</div>`).join('');
+  h+=`<div class="sec">Per sesi</div><table class="mx"><tr><th>Sesi</th><th>Level</th><th>Dijawab</th><th>Benar</th><th>Salah</th></tr>`+
+    results.map(x=>`<tr><td>${x.s+1}</td><td style="text-align:left">${PK.sess[x.s].label}</td><td>${x.answered}</td><td>${x.correct}</td><td>${x.wrong}</td></tr>`).join('')+'</table>';
+  h+=`<div class="tools"><button class="mini" id="rSame">↻ Ulangi paket sama</button><button class="mini" id="rNew">🔀 Paket baru</button><button class="mini" id="rMenu">Kembali ke menu</button></div><div class="sub">Kode paket: ${PK.code}</div>`;
+  openM('Rapor Latihan',h);
+  $('rSame').onclick=()=>{closeM();resetRun();idleScreen()};
+  $('rNew').onclick=()=>{closeM();resetRun();body=newBody();refreshPacket()};
+  $('rMenu').onclick=()=>{closeM();resetRun();idleScreen()};
+}
+function resetRun(){session=0;results=[];log=[];running=false;clearInterval(tick)}
+/* ---------- analisis paket ---------- */
+let anaS=0,anaTab='bp';
+function curve(qs){
+  const W=400,H=90,sm=qs.map((q,i)=>{let a=0,c=0;for(let j=Math.max(0,i-3);j<=Math.min(qs.length-1,i+3);j++){a+=qs[j].D;c++}return a/c});
+  const mx=Math.max(...sm,1),pts=sm.map((v,i)=>`${(i/(sm.length-1)*W).toFixed(1)},${(H-4-v/mx*(H-12)).toFixed(1)}`).join(' ');
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:rgba(0,0,0,.12);border-radius:8px"><polyline points="${pts}" fill="none" stroke="#3dc6f0" stroke-width="2.2"/><text x="4" y="12" font-size="10" fill="#9ab">sulit</text><text x="4" y="${H-3}" font-size="10" fill="#9ab">mudah</text><text x="${W-62}" y="${H-3}" font-size="10" fill="#9ab">soal 80 →</text></svg>`;
+}
+function blueprint(s){
+  const a=s.an,tot=a.steps,col={L:'#7d8a96',K:'#3dc6f0',B:'#5be28f',C:'#ffb347'};
+  let h=`<div class="stats"><div class="st"><b>${a.n}</b><span>soal</span></div><div class="st"><b>${a.two}</b><span>dua digit</span></div><div class="st"><b>${a.rows[4]||0}/${a.rows[3]||0}</b><span>4 angka / 3 angka</span></div><div class="st"><b>${Math.round(a.formulaPct*100)}%</b><span>langkah rumus</span></div><div class="st"><b>${a.fPerQ.toFixed(1)}</b><span>rumus / soal</span></div><div class="st"><b>${a.pass}/${a.checks.length}</b><span>uji mutu</span></div></div>`;
+  h+=`<div class="sec">Kurva kesulitan</div><div class="sub">Skor kesulitan tiap soal (dihaluskan) menurut bobot rumus, pinjam puluhan, dan dua digit.</div>${curve(s.qs)}`;
+  h+=`<div class="sec">Komposisi langkah hitung</div><div class="bar">`+['L','K','B','C'].map(k=>{const p=a.cls[k]/tot*100;return p<1?'':`<div style="width:${p}%;background:${col[k]}">${CNAME[k].replace('Teman ','')} ${Math.round(p)}%</div>`}).join('')+`</div><div class="sub">Pinjam puluhan: ${a.borrow} langkah</div>`;
+  const ids=[...a.feas].filter(i=>i[0]!=='L'),fams=['K+','K-','B+','B-','C+','C-'].filter(f=>ids.some(i=>i.startsWith(f)));
+  h+=`<div class="sec">Peta cakupan rumus</div><div class="sub">Angka = berapa kali rumus muncul. Merah = rumus yang mungkin tetapi belum muncul.</div><table class="mx"><tr><th></th>${[1,2,3,4,5,6,7,8,9].map(d=>`<th>${d}</th>`).join('')}</tr>`;
+  fams.forEach(f=>{h+=`<tr><td class="k">${CNAME[f[0]].replace('Teman ','T.')} ${f[1]==='+'?'＋':'－'}</td>`;
+    for(let d=1;d<=9;d++){const id=f+d;if(!a.feas.has(id)){h+='<td style="opacity:.3">·</td>';continue}const n=a.f[id]||0;
+      h+=n?`<td style="background:rgba(61,198,240,${Math.min(.75,.15+n/30)})">${n}</td>`:`<td style="background:rgba(255,90,90,.35)">0</td>`}h+='</tr>'});
+  h+='</table>';
+  const mx=Math.max(...a.dig.slice(1),1);
+  h+=`<div class="sec">Sebaran digit</div><div class="digs">`+a.dig.slice(1).map((v,i)=>`<div><i style="height:${v/mx*64}px"></i>${i+1}<br>${v}</div>`).join('')+'</div>';
+  h+=`<div class="sec">Uji mutu paket</div><ul class="chk">`+a.checks.map(c=>`<li><b class="${c.ok?'':'no'}">${c.ok?'✓':'✗'}</b>${esc(c.t)}<span>${esc(c.d)}</span></li>`).join('')+'</ul>';
+  h+=`<div class="sec">Contoh soal (urutan 1, 20, 40, 60, 80)</div>`+[0,19,39,59,79].map(i=>{const q=s.qs[i];return `<div class="qrow"><span class="no">${i+1}</span><span class="ex">${qtxt(q)} = ${q.a}</span><span class="f">${q.fid.map(ftxt).map(esc).join(', ')||'langsung'}</span></div>`}).join('');
+  return h;
+}
+function kunci(s){
+  return `<div class="tools"><button class="mini" id="cpy">📋 Salin kunci</button><span class="sub" id="cpyMsg"></span></div>`+
+   s.qs.map((q,i)=>`<div class="qrow"><span class="no">${i+1}</span><span class="ex">${qtxt(q)}</span><span class="f">= ${q.a}</span></div>`).join('');
+}
+function anaView(){
+  const s=PK.sess[anaS];
+  let h=`<div class="sub">Kode paket <b>${PK.code}</b> · kode yang sama selalu menghasilkan soal yang sama persis.</div><div class="chips">`+
+    PK.sess.map((x,i)=>`<button class="chip ${i===anaS&&anaTab!=='how'?'on':''}" data-s="${i}">Sesi ${i+1}</button>`).join('')+
+    `<button class="chip ${anaTab==='bp'?'on':''}" data-t="bp" style="margin-left:auto">Blueprint</button><button class="chip ${anaTab==='key'?'on':''}" data-t="key">Kunci Jawaban</button><button class="chip ${anaTab==='how'?'on':''}" data-t="how">Metodologi</button></div><div class="sub">${s.label}</div>`;
+  h+=anaTab==='bp'?blueprint(s):anaTab==='key'?kunci(s):how();
+  openM('Analisis Paket',h);
+  $('mBody').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{if(b.dataset.s!==undefined){anaS=+b.dataset.s;if(anaTab==='how')anaTab='bp'}else anaTab=b.dataset.t;const y=$('modal').scrollTop;anaView();$('modal').scrollTop=y});
+  if($('cpy'))$('cpy').onclick=()=>{
+    const txt=`Sesi ${anaS+1} · ${PK.code}\n`+s.qs.map((q,i)=>`${i+1}. ${qtxt(q)} = ${q.a}`).join('\n');
+    let m='Tersalin';try{navigator.clipboard.writeText(txt).catch(()=>{$('cpyMsg').textContent='Gagal menyalin – salin manual dari daftar'})}catch(e){m='Gagal menyalin – salin manual dari daftar'}
+    $('cpyMsg').textContent=m};
+}
+function how(){
+  return `<div class="sec">Cara soal disusun</div><ol class="how">
+  <li><b>Simulasi manik.</b> Tiap angka dihitung pada model sempoa: 1 manik atas (bernilai 5) dan 4 manik bawah per tiang. Langkah diklasifikasi Langsung, Teman Kecil (lewat 5), Teman Besar (lewat 10), atau Teman Campuran (lewat 10 lalu 5), plus penanda pinjam puluhan.</li>
+  <li><b>Blueprint per level.</b> Setiap level punya kuota: minimal rumus per soal, porsi 4 angka, dua digit, teman campuran, dan pinjam puluhan. Level Foundation meniru contoh asli (±70% langkah berupa rumus).</li>
+  <li><b>Calon soal bersaing.</b> Untuk tiap slot dibuat 16 calon, lalu dipilih yang paling menambah keragaman: rumus yang masih jarang, digit yang kurang, jawaban dan pola yang belum dipakai.</li>
+  <li><b>Verifikasi independen.</b> Setiap soal disimulasi ulang: total berjalan tidak boleh negatif, kunci harus cocok, tidak ada angka yang saling meniadakan.</li>
+  <li><b>Urutan.</b> Mode bertahap/level: kurva naik bergelombang dari pemanasan ke puncak. Mode Campur: acak merata. Tidak ada dua soal berurutan dengan jawaban atau pola sama.</li>
+  <li><b>Kode paket.</b> Seluruh paket lahir dari satu kode; bagikan kode yang sama ke peserta lain agar berlatih dengan soal identik.</li></ol>
+  <div class="ins">Level di atas Foundation (lebih banyak angka, teman campuran, pinjam puluhan) adalah ekstrapolasi dari pola contoh, bukan salinan soal lomba. Bila ada contoh soal level tinggi, blueprint dapat disetel ulang.</div>`;
+}
+/* ---------- kode ---------- */
+function applyCode(){
+  const v=$('codeField').value.toUpperCase().replace(/[\s-]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1');
+  const m=v.match(/^([345])([BCS1-5])([0-9A-HJKMNP-TV-Z]{8})$/);
+  if(!m){$('codeErr').textContent='Kode tidak valid';return}
+  SESSIONS=+m[1];const c=m[2];
+  if(c==='B')MODE='bertahap';else if(c==='C')MODE='campur';else if(c==='S')MODE='sulit';else{MODE='level';LVL=+c}
+  body=m[3];$('codeErr').textContent='';$('codeIn').classList.add('hide');refreshPacket();
+}
+/* ---------- event ---------- */
+$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SESSIONS=+b.dataset.n;refreshPacket()});
+$('segm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;MODE=b.dataset.m;refreshPacket()});
+$('segl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;LVL=+b.dataset.l;refreshPacket()});
+$('reroll').onclick=()=>{body=newBody();refreshPacket()};
+$('useCode').onclick=()=>{$('codeIn').classList.toggle('hide');$('codeField').focus()};
+$('codeOk').onclick=applyCode;
+$('codeField').addEventListener('keydown',e=>{if(e.key==='Enter')applyCode()});
+$('anaBtn').onclick=()=>{anaS=0;anaTab='bp';anaView()};
+function applyTheme(t){document.body.classList.toggle('light',t==='terang');try{localStorage.setItem('sempoaTheme',t)}catch(e){}}
+let THEME='gelap';try{THEME=localStorage.getItem('sempoaTheme')||'gelap'}catch(e){}
+applyTheme(THEME);
+$('themeBtn').onclick=()=>{THEME=THEME==='gelap'?'terang':'gelap';applyTheme(THEME)};
+$('startBtn').onclick=start;
+$('send').onclick=submit;
+$('ans').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submit()}});
+$('ans').addEventListener('input',e=>{e.target.value=e.target.value.replace(/[^0-9]/g,'')});
+refreshPacket();
+/*APP-END*/
+
+</script>
+</body>
+</html>
