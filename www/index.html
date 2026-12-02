@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>var BUNDLED=29;(function(){try{if(window.__OTA)return;var h=localStorage.getItem('sempoaOTA');if(!h)return;if(localStorage.getItem('sempoaBoot')==='pending'){localStorage.removeItem('sempoaOTA');localStorage.removeItem('sempoaBoot');return}var m=h.match(/const BUILD=(\d+)/);if(!m||+m[1]<=BUNDLED){localStorage.removeItem('sempoaOTA');return}localStorage.setItem('sempoaBoot','pending');document.open();document.write(h.replace('<head>','<head><script>window.__OTA=1<\/script>'));document.close()}catch(e){}})()</script>
+<script>var BUNDLED=30;(function(){try{if(window.__OTA)return;var h=localStorage.getItem('sempoaOTA');if(!h)return;if(localStorage.getItem('sempoaBoot')==='pending'){localStorage.removeItem('sempoaOTA');localStorage.removeItem('sempoaBoot');return}var m=h.match(/const BUILD=(\d+)/);if(!m||+m[1]<=BUNDLED){localStorage.removeItem('sempoaOTA');return}localStorage.setItem('sempoaBoot','pending');document.open();document.write(h.replace('<head>','<head><script>window.__OTA=1<\/script>'));document.close()}catch(e){}})()</script>
 <title>Latihan Sempoa – 3 Sesi</title>
 <style>@font-face{font-family:'Mulish';font-weight:400;src:url(fonts/mulish-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Mulish';font-weight:700;src:url(fonts/mulish-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Mulish';font-weight:800;src:url(fonts/mulish-latin-800-normal.woff2) format('woff2')}@font-face{font-family:'Patrick Hand';font-weight:400;src:url(fonts/patrick-hand-latin-400-normal.woff2) format('woff2')}
 *{box-sizing:border-box}
@@ -269,7 +269,8 @@ body.ios .stats .st{border-radius:14px}
 <div class="copy">Latihan mandiri pola sempoa · soal disusun dengan simulasi manik atas–bawah (teman kecil, teman besar, teman campuran)</div>
 <nav class="tabbar" id="tabbar" aria-label="Menu utama">
 <button type="button" data-a="home" class="a"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg>Latihan</button>
-<button type="button" data-a="hist"><svg viewBox="0 0 24 24"><polyline points="3,17 9,11 13,15 21,6"/><polyline points="15,6 21,6 21,12"/></svg>Riwayat</button>
+<button type="button" data-a="graf"><svg viewBox="0 0 24 24"><polyline points="3,17 9,11 13,15 21,6"/><polyline points="15,6 21,6 21,12"/></svg>Grafik</button>
+<button type="button" data-a="hist"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Riwayat</button>
 <button type="button" data-a="upd"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>Update</button>
 <button type="button" data-a="theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>Tema</button>
 </nav>
@@ -603,7 +604,7 @@ function analyze(qs,plan,kind){
 const ICP={"shuffle": "<path d=\"M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5\"/>", "key": "<circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"m10.8 12.2 9.2-9.2M16 7l3 3\"/>", "chart": "<path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/>", "copy": "<rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V6a2 2 0 0 1 2-2h9\"/>", "down": "<path d=\"M12 4v12m0 0-4-4m4 4 4-4M5 20h14\"/>", "trash": "<path d=\"M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13\"/>", "refresh": "<path d=\"M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7\"/>", "undo": "<path d=\"M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3\"/>", "check": "<path d=\"m5 12 5 5 9-10\"/>", "list": "<path d=\"M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01\"/>"};
 const IC=n=>`<svg class="ic" viewBox="0 0 24 24">${ICP[n]}</svg>`;
 if(window.__OTA){document.querySelectorAll('head>*,body>*').forEach(n=>n.setAttribute('data-k','1'));document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('head>*:not([data-k]),body>*:not([data-k])').forEach(n=>n.remove()))}
-const BUILD=29,VER='2.9',UPD_URL='https://raw.githubusercontent.com/omjhony/sempoa.apk/main/www/index.html';
+const BUILD=30,VER='2.10',UPD_URL='https://raw.githubusercontent.com/omjhony/sempoa.apk/main/www/index.html';
 const $=id=>document.getElementById(id);
 const DURATION=180,TARGET=DURATION/QCOUNT;
 let SESSIONS=3,MODE='bertahap',LVL=3;
@@ -836,9 +837,9 @@ function trendCard(H){
   const v=sc>=2?['Naik','#30D158','▲']:sc<=-2?['Turun','#FF453A','▼']:sc>0?['Cenderung naik','#30D158','▲']:sc<0?['Cenderung turun','#FF453A','▼']:['Stabil','#FFB347','●'];
   return `<div class="sec">Tren kemampuan</div><div class="grp" style="text-align:center"><div style="padding:14px 10px 8px;font-size:26px;font-weight:700;color:${v[1]}">${v[2]} ${v[0]}</div><div class="sub" style="padding:0 12px 10px">${n} sesi terakhir dibanding ${n} sesi sebelumnya</div>${rows.join('')}</div><div class="sub">Hasil paling adil jika level yang dipakai sama. Pindah ke level lebih sulit bisa membuat angka tampak turun.</div>`;
 }
-function riwayat(){
-  const H=hLoad();
-  if(!H.length){openM('Riwayat & Grafik','<div class="ins">Belum ada riwayat. Selesaikan satu sesi dan hasilnya otomatis tersimpan di HP ini, lengkap dengan grafik perkembangan.</div>'+backupBox());wireBackup();return}
+function riwayat(g){
+  const H=hLoad(),TT=g?'Grafik kemampuan':'Riwayat';
+  if(!H.length){openM(TT,'<div class="ins">Belum ada riwayat. Selesaikan satu sesi dan hasilnya otomatis tersimpan di HP ini, lengkap dengan grafik perkembangan.</div>'+backupBox());wireBackup();return}
   const by={};H.forEach(x=>{const k=dayKey(x.t);(by[k]=by[k]||[]).push(x)});
   const keys=Object.keys(by).sort(),K=keys.slice(-30);
   const D=K.map(k=>{const L=by[k],a=L.reduce((s,x)=>s+x.a,0),o=L.reduce((s,x)=>s+x.o,0),m=L.reduce((s,x)=>s+x.m,0);return{o:o/L.length,acc:a?o/a*100:0,sp:a?m/a/1000:0}});
@@ -847,6 +848,7 @@ function riwayat(){
   const best=H.reduce((p,x)=>x.o>p.o?x:p,H[0]),totQ=H.reduce((s,x)=>s+x.a,0);
   const minAcc=Math.min(...D.map(d=>d.acc)),accMin=Math.max(0,Math.floor((minAcc-5)/10)*10),spMax=Math.max(4,Math.ceil(Math.max(...D.map(d=>d.sp))));
   let h=`<div class="stats"><div class="st"><b>${H.length}</b><span>sesi tersimpan</span></div><div class="st"><b>${best.o}</b><span>rekor benar (${dayLab(dayKey(best.t))})</span></div><div class="st"><b>${streak}</b><span>hari berturut-turut</span></div><div class="st"><b>${totQ}</b><span>soal dikerjakan</span></div></div>`;
+  if(g){
   h+=trendCard(H);
   h+=`<div class="sec">Jumlah benar per sesi (rata-rata harian)</div>`+lineSvg(D.map(d=>d.o),labs,{min:0,max:80,fmt:v=>Math.round(v),label:'Jumlah benar per sesi'});
   h+=`<div class="sec">Akurasi (%)</div>`+lineSvg(D.map(d=>d.acc),labs,{min:accMin,max:100,fmt:v=>Math.round(v),label:'Akurasi harian'});
@@ -856,11 +858,13 @@ function riwayat(){
   CATS.forEach(([k,n],i)=>{const t=R.reduce((s,x)=>[s[0]+x.c[i][0],s[1]+x.c[i][1],s[2]+x.c[i][2]],[0,0,0]);if(!t[0])return;const ac=t[1]/t[0],tm=t[2]/t[0]/1000;
     h+=`<tr><td class="k">${n}</td><td>${t[0]}</td><td><span class="hbar"><i style="width:${Math.round(ac*60)}px"></i><span style="color:${ac<.8?'#ff7b7b':'inherit'}">${Math.round(ac*100)}%</span></span></td><td style="color:${tm>TARGET*1.25?'#ffb347':'inherit'}">${tm.toFixed(2)}s</td></tr>`});
   h+='</table>';
+  }else{
   const fs=focusStats();
   if(fs.out.length)h+=`<div class="sec">Rumus paling lemah / lambat</div><table class="mx"><tr><th>Rumus</th><th>Soal</th><th>Akurasi</th><th>Waktu</th></tr>`+fs.out.slice(0,8).map(x=>`<tr><td class="k">${esc(fmtF(x.id))}</td><td>${x.n}</td><td style="color:${x.acc<.8?'#ff7b7b':'inherit'}">${Math.round(x.acc*100)}%</td><td style="color:${x.sec*1000>fs.med*1.25?'#ffb347':'inherit'}">${x.sec.toFixed(2)}s</td></tr>`).join('')+`</table><div class="sub">Waktu = rata-rata soal yang memuat rumus itu. Dipakai oleh Latihan Fokus untuk menyusun paket.</div>`;
   h+=`<div class="sec">Riwayat sesi terbaru</div><table class="mx"><tr><th>Tanggal</th><th>Level</th><th>Benar</th><th>Akurasi</th><th>Tempo</th></tr>`+
     H.slice(-15).reverse().map(x=>{const d=new Date(x.t);return `<tr><td>${dayLab(dayKey(x.t))} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</td><td style="text-align:left">${esc(x.l)}</td><td>${x.o}${x.o===best.o?' ★':''}</td><td>${x.a?Math.round(x.o/x.a*100):0}%</td><td>${x.a?(x.m/x.a/1000).toFixed(2):'–'}s</td></tr>`}).join('')+'</table>';
-  openM('Riwayat & Grafik',h+backupBox());wireBackup();
+  h+=backupBox();}
+  openM(TT,h);if(!g)wireBackup();
 }
 /* ---------- pembaruan (OTA dari GitHub) ---------- */
 function updView(msg,btn){
@@ -954,9 +958,10 @@ function applyTheme(t){document.body.classList.remove('light','t-hitam','t-teran
 let THEME='hitam';try{THEME=localStorage.getItem('sempoaTheme')||'hitam';if(THEME==='iphone')THEME='hitam';if(!THEMES.includes(THEME))THEME='hitam'}catch(e){}
 applyTheme(THEME);
 $('themeBtn').onclick=()=>{THEME=THEMES[(THEMES.indexOf(THEME)+1)%THEMES.length];applyTheme(THEME)};
-$('histBtn').onclick=riwayat;
+$('histBtn').onclick=()=>riwayat();
 $('tabbar').onclick=e=>{const t=e.target.closest('button');if(!t)return;const x=t.dataset.a;
   if(x==='home'){closeM();if(!running)idleScreen()}
+  else if(x==='graf'){riwayat(true);setTab('graf')}
   else if(x==='hist'){riwayat();setTab('hist')}
   else if(x==='upd'){$('updBtn').click();setTab('upd')}
   else $('themeBtn').click()};
