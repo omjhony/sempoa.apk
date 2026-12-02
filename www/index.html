@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>var BUNDLED=26;(function(){try{if(window.__OTA)return;var h=localStorage.getItem('sempoaOTA');if(!h)return;if(localStorage.getItem('sempoaBoot')==='pending'){localStorage.removeItem('sempoaOTA');localStorage.removeItem('sempoaBoot');return}var m=h.match(/const BUILD=(\d+)/);if(!m||+m[1]<=BUNDLED){localStorage.removeItem('sempoaOTA');return}localStorage.setItem('sempoaBoot','pending');document.open();document.write(h.replace('<head>','<head><script>window.__OTA=1<\/script>'));document.close()}catch(e){}})()</script>
+<script>var BUNDLED=27;(function(){try{if(window.__OTA)return;var h=localStorage.getItem('sempoaOTA');if(!h)return;if(localStorage.getItem('sempoaBoot')==='pending'){localStorage.removeItem('sempoaOTA');localStorage.removeItem('sempoaBoot');return}var m=h.match(/const BUILD=(\d+)/);if(!m||+m[1]<=BUNDLED){localStorage.removeItem('sempoaOTA');return}localStorage.setItem('sempoaBoot','pending');document.open();document.write(h.replace('<head>','<head><script>window.__OTA=1<\/script>'));document.close()}catch(e){}})()</script>
 <title>Latihan Sempoa – 3 Sesi</title>
 <style>@font-face{font-family:'Mulish';font-weight:400;src:url(fonts/mulish-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Mulish';font-weight:700;src:url(fonts/mulish-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Mulish';font-weight:800;src:url(fonts/mulish-latin-800-normal.woff2) format('woff2')}@font-face{font-family:'Patrick Hand';font-weight:400;src:url(fonts/patrick-hand-latin-400-normal.woff2) format('woff2')}
 *{box-sizing:border-box}
@@ -166,6 +166,22 @@ body.ios.inquiz main{padding-bottom:8px}
 .tabbar button{background:none;border:0;color:var(--sub);font:500 10px -apple-system,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;padding:6px 0;cursor:pointer}
 .tabbar button.a{color:var(--blue)}
 .tabbar svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body.ios #chooser .lbl{display:none}
+body.ios #chooser .paket .lbl{display:block}
+body.ios #segm{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:2px;margin-top:10px;border-radius:10px;background:var(--g1)}
+body.ios #segm button{justify-content:center;text-align:center;padding:9px 6px;border-radius:8px;border:0;font-size:15px;font-weight:500}
+body.ios #segm button.on{background:var(--segon);color:var(--segtx);font-weight:600}
+body.ios #segm button.on::after{content:none}
+body.ios #modeDesc,body.ios #pktInfo,body.ios #idleP{display:none}
+body.ios #lvWrap{margin-top:8px}
+body.ios .paket{margin-top:10px}
+body.ios .paket .lbl{padding:11px 16px;font-size:15px}
+body.ios .paket .btns{flex-direction:row}
+body.ios .paket .btns .mini{flex:1;text-align:center;padding:11px 4px;font-size:14px;border-left:.5px solid var(--sep)}
+body.ios .paket .btns .mini:first-child{border-left:0}
+body.ios #idleH{font-size:15px;margin:12px 4px 0;color:var(--sub);font-weight:500}
+body.ios #startBtn{margin-top:8px}
+body.ios .dots{margin:0 4px 6px}
 .hbar{display:flex;align-items:center;gap:6px;font-size:12px}.hbar i{display:block;height:8px;border-radius:4px;background:var(--accent)}
 </style>
 </head><body class="ios t-hitam">
@@ -198,9 +214,9 @@ body.ios.inquiz main{padding-bottom:8px}
           <div class="lbl">Paket soal</div>
           <div class="codebox" id="codeTxt">—</div>
           <div class="btns">
-            <button class="mini" id="reroll" type="button">🔀 Acak Ulang Soal</button>
-            <button class="mini" id="useCode" type="button">⌨ Pakai Kode</button>
-            <button class="mini" id="anaBtn" type="button">📊 Analisis Paket</button>
+            <button class="mini" id="reroll" type="button">🔀 Acak ulang</button>
+            <button class="mini" id="useCode" type="button">⌨ Pakai kode</button>
+            <button class="mini" id="anaBtn" type="button">📊 Analisis</button>
           </div>
           <div id="codeIn" class="hide"><input id="codeField" placeholder="mis. 3B-K7Q2-9XMA" autocomplete="off" spellcheck="false"><button class="mini" id="codeOk" type="button">Terapkan</button><span id="codeErr"></span></div>
           <p id="pktInfo" class="desc"></p>
@@ -551,7 +567,8 @@ function analyze(qs,plan,kind){
 /*ENGINE-END*/
 
 /*APP-START*/
-const BUILD=26,VER='2.6',UPD_URL='https://raw.githubusercontent.com/omjhony/sempoa.apk/main/www/index.html';
+if(window.__OTA){document.querySelectorAll('head>*,body>*').forEach(n=>n.setAttribute('data-k','1'));document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('head>*:not([data-k]),body>*:not([data-k])').forEach(n=>n.remove()))}
+const BUILD=27,VER='2.7',UPD_URL='https://raw.githubusercontent.com/omjhony/sempoa.apk/main/www/index.html';
 const $=id=>document.getElementById(id);
 const DURATION=180,TARGET=DURATION/QCOUNT;
 let SESSIONS=3,MODE='bertahap',LVL=3;
