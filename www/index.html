@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>var BUNDLED=23;(function(){try{if(window.__OTA)return;var h=localStorage.getItem('sempoaOTA');if(!h)return;if(localStorage.getItem('sempoaBoot')==='pending'){localStorage.removeItem('sempoaOTA');localStorage.removeItem('sempoaBoot');return}var m=h.match(/const BUILD=(\d+)/);if(!m||+m[1]<=BUNDLED){localStorage.removeItem('sempoaOTA');return}localStorage.setItem('sempoaBoot','pending');document.open();document.write(h.replace('<head>','<head><script>window.__OTA=1<\/script>'));document.close()}catch(e){}})()</script>
+<script>var BUNDLED=24;(function(){try{if(window.__OTA)return;var h=localStorage.getItem('sempoaOTA');if(!h)return;if(localStorage.getItem('sempoaBoot')==='pending'){localStorage.removeItem('sempoaOTA');localStorage.removeItem('sempoaBoot');return}var m=h.match(/const BUILD=(\d+)/);if(!m||+m[1]<=BUNDLED){localStorage.removeItem('sempoaOTA');return}localStorage.setItem('sempoaBoot','pending');document.open();document.write(h.replace('<head>','<head><script>window.__OTA=1<\/script>'));document.close()}catch(e){}})()</script>
 <title>Latihan Sempoa – 3 Sesi</title>
 <style>@font-face{font-family:'Mulish';font-weight:400;src:url(fonts/mulish-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Mulish';font-weight:700;src:url(fonts/mulish-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Mulish';font-weight:800;src:url(fonts/mulish-latin-800-normal.woff2) format('woff2')}@font-face{font-family:'Patrick Hand';font-weight:400;src:url(fonts/patrick-hand-latin-400-normal.woff2) format('woff2')}
 *{box-sizing:border-box}
@@ -110,27 +110,59 @@ table.mx td.k{text-align:left;font-weight:800;white-space:nowrap;padding-left:6p
 .rep table{width:100%;font-size:13.5px}
 @media(max-width:560px){.sheet{padding:12px 10px 18px}.codebox{font-size:18px}}
 
-body.ios{--card:#1C1C1E;--ink:#fff;--muted:#8E8E93;--accent:#0A84FF;--inputbg:#2C2C2E;--inputbd:#38383A;--btn:#0A84FF;--btntxt:#fff;--timerbg:#30D158;--timertxt:#000;--timerbd:#30D158;--line:#38383A;--ph:#8E8E93;background:#000;font-family:-apple-system,'SF Pro Text','Segoe UI',Roboto,system-ui,sans-serif}
-body.ios main{background:#000}
-body.ios header{background:rgba(28,28,30,.96);color:#fff;box-shadow:0 .5px 0 #38383A}
-body.ios #themeBtn{background:#2C2C2E;border-color:#38383A;color:#0A84FF;font-family:inherit;font-weight:600}
-body.ios .card{border-radius:20px;box-shadow:none}
-body.ios .btn{border-radius:14px;text-shadow:none;font-family:inherit;font-weight:600}
-body.ios .seg{border:0;background:#2C2C2E;border-radius:10px;padding:2px}
-body.ios .seg button{border-radius:8px;font-family:inherit;font-weight:500;color:#fff}
-body.ios .seg button.on{background:#636366;color:#fff;font-weight:600}
+body.ios{--card:#1C1C1E;--ink:#fff;--muted:#8E8E93;--accent:#0A84FF;--inputbg:#2C2C2E;--inputbd:transparent;--btn:#0A84FF;--btntxt:#fff;--timerbg:#30D158;--timertxt:#000;--timerbd:#30D158;--line:#38383A;--ph:#8E8E93;background:#000;font-family:-apple-system,'SF Pro Text','Segoe UI',Roboto,system-ui,sans-serif}
+body.ios main{background:#000;padding:0 14px 86px}
+body.ios header{background:#000;color:#fff;box-shadow:none;padding:calc(10px + env(safe-area-inset-top)) 18px 6px}
+body.ios header .brand,body.ios header .r{display:none}
+body.ios header .t{text-align:left;font-size:32px;font-weight:700;letter-spacing:-.6px;text-transform:none}
+body.ios .card{background:transparent;box-shadow:none;border-radius:0;justify-content:flex-start;align-items:stretch;padding:8px 0 20px;min-height:0}
+body.ios .menu,body.ios .msg{max-width:none;text-align:left}
+body.ios .dots{justify-content:flex-start;margin:0 4px 10px}
+body.ios .lbl{font-size:12.5px;font-weight:400;letter-spacing:0;text-transform:uppercase;color:#8E8E93;margin:14px 16px 6px}
+body.ios .seg{display:flex;border:0;background:#1C1C1E;border-radius:10px;padding:2px;width:100%}
+body.ios .seg button{flex:1;border-radius:8px;font-family:inherit;font-weight:500;color:#fff;padding:9px 6px;font-size:15px}
+body.ios .seg button.on{background:#636366;font-weight:600}
+body.ios #segm{display:block;background:#1C1C1E;padding:0;overflow:hidden;border-radius:12px}
+body.ios #segm button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;padding:13px 16px;border-radius:0;border-bottom:.5px solid #38383A;background:transparent;font-size:16px;font-weight:400}
+body.ios #segm button:last-child{border-bottom:0}
+body.ios #segm button.on{background:transparent;font-weight:400}
+body.ios #segm button.on::after{content:'✓';color:#0A84FF;font-weight:600}
+body.ios .desc{margin:8px 16px 0;font-size:13px;color:#8E8E93}
+body.ios .paket{display:grid;grid-template-columns:1fr auto;align-items:center;background:#1C1C1E;border:0;border-radius:12px;margin-top:16px;padding:0;overflow:hidden}
+body.ios .paket .lbl{margin:0;padding:13px 16px;font-size:16px;text-transform:none;color:#fff}
+body.ios .codebox{border:0;background:transparent;padding:0 16px;font:400 15px ui-monospace,Menlo,monospace;letter-spacing:1px;color:#8E8E93;border-radius:0}
+body.ios .paket .btns{grid-column:1/3;display:flex;flex-direction:column;gap:0;margin:0;align-items:stretch}
+body.ios .paket .btns .mini{background:transparent;border-radius:0;border-top:.5px solid #38383A;text-align:left;padding:13px 16px;font-size:16px;font-weight:400;color:#0A84FF}
+body.ios #codeIn{grid-column:1/3;margin:0;padding:8px 16px}
+body.ios #pktInfo{grid-column:1/3;margin:0;padding:10px 16px;border-top:.5px solid #38383A}
+body.ios #idleH{font-size:20px;margin-top:18px;text-align:left}
+body.ios #idleP{font-size:14px}
+body.ios .btn{width:100%;border-radius:14px;text-shadow:none;font-family:inherit;font-weight:600;font-size:17px;padding:15px;margin-top:12px}
+body.ios #startBtn+.btns{display:none}
 body.ios .mini,body.ios .chip{border:0;background:#2C2C2E;color:#0A84FF;border-radius:10px;font-family:inherit;font-weight:600}
-body.ios .mini:hover{background:#3A3A3C;color:#0A84FF}
-body.ios .row input{background:#2C2C2E;border-color:transparent;border-radius:12px;margin-right:8px;font-family:inherit}
-body.ios .row button{border-radius:12px;font-family:inherit;text-shadow:none}
-body.ios .ver,body.ios .copy{background:#000;color:#8E8E93}
+body.ios .counter{left:6px;top:8px;color:#0A84FF;font-weight:600;font-size:17px}
+body.ios .timer{border:0;border-radius:999px;min-width:0;padding:4px 14px;right:4px;top:6px}
+body.ios .row{left:0;right:0;bottom:14px}
+body.ios .row input{background:#1C1C1E;border:0;border-radius:12px;margin-right:8px;font-family:inherit;font-size:20px}
+body.ios .row button{border-radius:12px;font-family:inherit;text-shadow:none;font-size:16px;font-weight:600;padding:0 22px}
+body.ios #quiz{flex:1;display:flex;align-items:center;justify-content:center;margin-top:0}
+body.ios #startBtn{position:sticky;bottom:74px}
 body.ios .nums{font-family:-apple-system,'SF Pro Display',system-ui,sans-serif;font-weight:300;-webkit-text-stroke:0}
-body.ios .big{font-family:-apple-system,'SF Pro Display',system-ui,sans-serif;font-weight:200;-webkit-text-stroke:0}
+body.ios .big{font-family:-apple-system,'SF Pro Display',system-ui,sans-serif;font-weight:200;-webkit-text-stroke:0;text-align:center}
+body.ios #result{text-align:center}
+body.ios .score{font-weight:700;letter-spacing:-2px}
+body.ios .ver,body.ios .copy{display:none}
 body.ios .sheet{background:#1C1C1E}
-body.ios .codebox{border-color:#0A84FF;background:#000}
 body.ios .st{background:#2C2C2E}
 body.ios .ins{background:rgba(10,132,255,.14)}
 body.ios .timer.low{background:#fff}
+.tabbar{display:none}
+body.ios .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;height:calc(62px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:rgba(28,28,30,.96);border-top:.5px solid #38383A;z-index:40;justify-content:space-around;align-items:center}
+body.ios.inquiz .tabbar{display:none}
+body.ios.inquiz main{padding-bottom:8px}
+.tabbar button{background:none;border:0;color:#8E8E93;font:500 10px -apple-system,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;padding:6px 0;cursor:pointer}
+.tabbar button.a{color:#0A84FF}
+.tabbar svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .hbar{display:flex;align-items:center;gap:6px;font-size:12px}.hbar i{display:block;height:8px;border-radius:4px;background:var(--accent)}
 </style>
 </head><body>
@@ -192,7 +224,13 @@ body.ios .timer.low{background:#fff}
   </div>
 </main>
 <div class="copy">Latihan mandiri pola sempoa · soal disusun dengan simulasi manik atas–bawah (teman kecil, teman besar, teman campuran)</div>
-<div class="ver">versi 2.3 · build 23 · Paket Kompetisi</div>
+<nav class="tabbar" id="tabbar" aria-label="Menu utama">
+<button type="button" data-a="home" class="a"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg>Latihan</button>
+<button type="button" data-a="hist"><svg viewBox="0 0 24 24"><polyline points="3,17 9,11 13,15 21,6"/><polyline points="15,6 21,6 21,12"/></svg>Riwayat</button>
+<button type="button" data-a="upd"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>Update</button>
+<button type="button" data-a="theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>Tema</button>
+</nav>
+<div class="ver" id="verTxt"></div>
 
 <div id="modal" class="modal hide"><div class="sheet"><div class="sheet-h"><b id="mTitle"></b><button class="x" id="mClose" type="button" aria-label="Tutup">✕</button></div><div id="mBody"></div></div></div>
 <script>
@@ -510,7 +548,7 @@ function analyze(qs,plan,kind){
 /*ENGINE-END*/
 
 /*APP-START*/
-const BUILD=23,VER='2.3',UPD_URL='https://raw.githubusercontent.com/omjhony/sempoa.apk/main/www/index.html';
+const BUILD=24,VER='2.4',UPD_URL='https://raw.githubusercontent.com/omjhony/sempoa.apk/main/www/index.html';
 const $=id=>document.getElementById(id);
 const DURATION=180,TARGET=DURATION/QCOUNT;
 let SESSIONS=3,MODE='bertahap',LVL=3;
@@ -559,7 +597,7 @@ const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[
 const qtxt=q=>q.t.map(n=>n<0?'−'+Math.abs(n):n).join(' ');
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 function dots(){$('dots').innerHTML=Array.from({length:SESSIONS},(_,i)=>`<span class="${i<results.length?'done':i===session?'on':''}"></span>`).join('')}
-function show(...ids){['idle','count','quiz','row','result','counter','timer'].forEach(i=>$(i).classList.toggle('hide',!ids.includes(i)))}
+function show(...ids){document.body.classList.toggle('inquiz',ids.includes('quiz')||ids.includes('count'));['idle','count','quiz','row','result','counter','timer'].forEach(i=>$(i).classList.toggle('hide',!ids.includes(i)))}
 function syncUI(){
   [...$('seg').children].forEach(b=>b.classList.toggle('on',+b.dataset.n===SESSIONS));
   [...$('segm').children].forEach(b=>b.classList.toggle('on',b.dataset.m===MODE));
@@ -579,7 +617,7 @@ function idleScreen(){
   show('idle');dots();
   $('chooser').classList.toggle('hide',session!==0||results.length>0);
   $('hdrR').textContent=`${SESSIONS} Sesi · ${MODE==='level'?'Level '+LVL:MODE_LABEL[MODE]}`;
-  $('title').textContent=`PAKET / SESI ${session+1}`;
+  $('title').textContent=document.body.classList.contains('ios')?'Sempoa':`PAKET / SESI ${session+1}`;
   $('idleH').textContent=`Sesi ${session+1} dari ${SESSIONS}`;
   $('startBtn').textContent=session===0?'Start':`Start Sesi ${session+1}`;
   $('idleP').innerHTML=`<b>${PK.sess[session].label}</b><br>80 soal · 3 menit. Setelah Start ada hitungan mundur 3-2-1, lalu soal langsung tampil.`;
@@ -616,7 +654,7 @@ function finish(){
 function showResult(){
   const r=results[results.length-1],last=results.length===SESSIONS;
   show('result');dots();
-  $('title').textContent=`PAKET / SESI ${r.s+1} SELESAI`;
+  $('title').textContent=document.body.classList.contains('ios')?`Sesi ${r.s+1} selesai`:`PAKET / SESI ${r.s+1} SELESAI`;
   const acc=r.answered?Math.round(r.correct/r.answered*100):0;
   let h=`<h2>${r.used>=DURATION?'Waktu habis – soal ditutup':'Semua 80 soal terjawab'}</h2><div class="score">${r.correct} / ${QCOUNT}</div>
   <p>Dijawab ${r.answered} · Benar ${r.correct} · Salah ${r.wrong} · Belum dijawab ${r.unanswered} · Akurasi ${acc}%</p>
@@ -628,7 +666,8 @@ function showResult(){
 }
 /* ---------- modal ---------- */
 function openM(t,h){$('mTitle').textContent=t;$('mBody').innerHTML=h;$('modal').classList.remove('hide');$('modal').scrollTop=0}
-function closeM(){$('modal').classList.add('hide')}
+function setTab(x){document.querySelectorAll('#tabbar button').forEach(t=>t.classList.toggle('a',t.dataset.a===x))}
+function closeM(){$('modal').classList.add('hide');setTab('home')}
 $('mClose').onclick=closeM;$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeM()});
 function review(si){
   const L=log.filter(x=>x.s===si),by={};L.forEach(x=>by[x.i]=x);
@@ -817,17 +856,23 @@ $('codeOk').onclick=applyCode;
 $('codeField').addEventListener('keydown',e=>{if(e.key==='Enter')applyCode()});
 $('anaBtn').onclick=()=>{anaS=0;anaTab='bp';anaView()};
 const THEMES=['gelap','terang','iphone'],TNAME={gelap:'Gelap',terang:'Terang',iphone:'iPhone'};
-function applyTheme(t){document.body.classList.toggle('light',t==='terang');document.body.classList.toggle('ios',t==='iphone');$('themeBtn').textContent='◐ '+TNAME[t];try{localStorage.setItem('sempoaTheme',t)}catch(e){}}
+function applyTheme(t){document.body.classList.toggle('light',t==='terang');document.body.classList.toggle('ios',t==='iphone');if(!running&&!$('idle').classList.contains('hide'))$('title').textContent=t==='iphone'?'Sempoa':`PAKET / SESI ${session+1}`;$('themeBtn').textContent='◐ '+TNAME[t];try{localStorage.setItem('sempoaTheme',t)}catch(e){}}
 let THEME='gelap';try{THEME=localStorage.getItem('sempoaTheme')||'gelap';if(!THEMES.includes(THEME))THEME='gelap'}catch(e){}
 applyTheme(THEME);
 $('themeBtn').onclick=()=>{THEME=THEMES[(THEMES.indexOf(THEME)+1)%THEMES.length];applyTheme(THEME)};
 $('histBtn').onclick=riwayat;
+$('tabbar').onclick=e=>{const t=e.target.closest('button');if(!t)return;const x=t.dataset.a;
+  if(x==='home'){closeM();if(!running)idleScreen()}
+  else if(x==='hist'){riwayat();setTab('hist')}
+  else if(x==='upd'){$('updBtn').click();setTab('upd')}
+  else $('themeBtn').click()};
 $('updBtn').onclick=()=>updView('Ketuk “Cek sekarang” untuk melihat apakah ada versi baru.');
 $('startBtn').onclick=start;
 $('send').onclick=submit;
 $('ans').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submit()}});
 $('ans').addEventListener('input',e=>{e.target.value=e.target.value.replace(/[^0-9]/g,'')});
 refreshPacket();
+$('verTxt').textContent=`versi ${VER} · build ${BUILD} · Paket Kompetisi`;
 try{localStorage.setItem('sempoaBoot','ok')}catch(e){}
 /*APP-END*/
 
