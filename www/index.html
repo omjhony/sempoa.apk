@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>var BUNDLED=24;(function(){try{if(window.__OTA)return;var h=localStorage.getItem('sempoaOTA');if(!h)return;if(localStorage.getItem('sempoaBoot')==='pending'){localStorage.removeItem('sempoaOTA');localStorage.removeItem('sempoaBoot');return}var m=h.match(/const BUILD=(\d+)/);if(!m||+m[1]<=BUNDLED){localStorage.removeItem('sempoaOTA');return}localStorage.setItem('sempoaBoot','pending');document.open();document.write(h.replace('<head>','<head><script>window.__OTA=1<\/script>'));document.close()}catch(e){}})()</script>
+<script>var BUNDLED=25;(function(){try{if(window.__OTA)return;var h=localStorage.getItem('sempoaOTA');if(!h)return;if(localStorage.getItem('sempoaBoot')==='pending'){localStorage.removeItem('sempoaOTA');localStorage.removeItem('sempoaBoot');return}var m=h.match(/const BUILD=(\d+)/);if(!m||+m[1]<=BUNDLED){localStorage.removeItem('sempoaOTA');return}localStorage.setItem('sempoaBoot','pending');document.open();document.write(h.replace('<head>','<head><script>window.__OTA=1<\/script>'));document.close()}catch(e){}})()</script>
 <title>Latihan Sempoa – 3 Sesi</title>
 <style>@font-face{font-family:'Mulish';font-weight:400;src:url(fonts/mulish-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Mulish';font-weight:700;src:url(fonts/mulish-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Mulish';font-weight:800;src:url(fonts/mulish-latin-800-normal.woff2) format('woff2')}@font-face{font-family:'Patrick Hand';font-weight:400;src:url(fonts/patrick-hand-latin-400-normal.woff2) format('woff2')}
 *{box-sizing:border-box}
@@ -110,40 +110,43 @@ table.mx td.k{text-align:left;font-weight:800;white-space:nowrap;padding-left:6p
 .rep table{width:100%;font-size:13.5px}
 @media(max-width:560px){.sheet{padding:12px 10px 18px}.codebox{font-size:18px}}
 
-body.ios{--card:#1C1C1E;--ink:#fff;--muted:#8E8E93;--accent:#0A84FF;--inputbg:#2C2C2E;--inputbd:transparent;--btn:#0A84FF;--btntxt:#fff;--timerbg:#30D158;--timertxt:#000;--timerbd:#30D158;--line:#38383A;--ph:#8E8E93;background:#000;font-family:-apple-system,'SF Pro Text','Segoe UI',Roboto,system-ui,sans-serif}
-body.ios main{background:#000;padding:0 14px 86px}
-body.ios header{background:#000;color:#fff;box-shadow:none;padding:calc(10px + env(safe-area-inset-top)) 18px 6px}
+body.ios{font-family:-apple-system,'SF Pro Text','Segoe UI',Roboto,system-ui,sans-serif;background:var(--pg);--card:var(--g1);--inputbg:var(--g2);--inputbd:transparent;--btn:var(--blue);--btntxt:#fff;--accent:var(--blue);--muted:var(--sub);--line:var(--sep);--ph:var(--sub);--timerbg:#30D158;--timertxt:#000;--timerbd:#30D158}
+body.t-hitam{--pg:#000;--g1:#1C1C1E;--g2:#2C2C2E;--sep:#38383A;--sub:#8E8E93;--segon:#636366;--segtx:#fff;--tab:rgba(28,28,30,.96);--ink:#fff;--blue:#0A84FF}
+body.t-terang{--pg:#F2F2F7;--g1:#fff;--g2:#E3E3E8;--sep:#C6C6C8;--sub:#6D6D72;--segon:#fff;--segtx:#000;--tab:rgba(249,249,249,.95);--ink:#000;--blue:#007AFF}
+body.t-gelap{--pg:#2b2326;--g1:#43373a;--g2:#55484c;--sep:#6b5c61;--sub:#d8cfd2;--segon:#7a6a70;--segtx:#fff;--tab:rgba(52,42,45,.96);--ink:#fff;--blue:#5ec8f5}
+body.ios main{background:var(--pg);padding:0 14px 86px}
+body.ios header{background:var(--pg);color:var(--ink);box-shadow:none;padding:calc(10px + env(safe-area-inset-top)) 18px 6px}
 body.ios header .brand,body.ios header .r{display:none}
 body.ios header .t{text-align:left;font-size:32px;font-weight:700;letter-spacing:-.6px;text-transform:none}
 body.ios .card{background:transparent;box-shadow:none;border-radius:0;justify-content:flex-start;align-items:stretch;padding:8px 0 20px;min-height:0}
 body.ios .menu,body.ios .msg{max-width:none;text-align:left}
 body.ios .dots{justify-content:flex-start;margin:0 4px 10px}
-body.ios .lbl{font-size:12.5px;font-weight:400;letter-spacing:0;text-transform:uppercase;color:#8E8E93;margin:14px 16px 6px}
-body.ios .seg{display:flex;border:0;background:#1C1C1E;border-radius:10px;padding:2px;width:100%}
-body.ios .seg button{flex:1;border-radius:8px;font-family:inherit;font-weight:500;color:#fff;padding:9px 6px;font-size:15px}
-body.ios .seg button.on{background:#636366;font-weight:600}
-body.ios #segm{display:block;background:#1C1C1E;padding:0;overflow:hidden;border-radius:12px}
-body.ios #segm button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;padding:13px 16px;border-radius:0;border-bottom:.5px solid #38383A;background:transparent;font-size:16px;font-weight:400}
+body.ios .lbl{font-size:12.5px;font-weight:400;letter-spacing:0;text-transform:uppercase;color:var(--sub);margin:14px 16px 6px}
+body.ios .seg{display:flex;border:0;background:var(--g1);border-radius:10px;padding:2px;width:100%}
+body.ios .seg button{flex:1;border-radius:8px;font-family:inherit;font-weight:500;color:var(--ink);padding:9px 6px;font-size:15px}
+body.ios .seg button.on{background:var(--segon);color:var(--segtx);font-weight:600}
+body.ios #segm{display:block;background:var(--g1);padding:0;overflow:hidden;border-radius:12px}
+body.ios #segm button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;padding:13px 16px;border-radius:0;border-bottom:.5px solid var(--sep);background:transparent;font-size:16px;font-weight:400}
 body.ios #segm button:last-child{border-bottom:0}
 body.ios #segm button.on{background:transparent;font-weight:400}
-body.ios #segm button.on::after{content:'✓';color:#0A84FF;font-weight:600}
-body.ios .desc{margin:8px 16px 0;font-size:13px;color:#8E8E93}
-body.ios .paket{display:grid;grid-template-columns:1fr auto;align-items:center;background:#1C1C1E;border:0;border-radius:12px;margin-top:16px;padding:0;overflow:hidden}
-body.ios .paket .lbl{margin:0;padding:13px 16px;font-size:16px;text-transform:none;color:#fff}
-body.ios .codebox{border:0;background:transparent;padding:0 16px;font:400 15px ui-monospace,Menlo,monospace;letter-spacing:1px;color:#8E8E93;border-radius:0}
+body.ios #segm button.on::after{content:'✓';color:var(--blue);font-weight:600}
+body.ios .desc{margin:8px 16px 0;font-size:13px;color:var(--sub)}
+body.ios .paket{display:grid;grid-template-columns:1fr auto;align-items:center;background:var(--g1);border:0;border-radius:12px;margin-top:16px;padding:0;overflow:hidden}
+body.ios .paket .lbl{margin:0;padding:13px 16px;font-size:16px;text-transform:none;color:var(--ink)}
+body.ios .codebox{border:0;background:transparent;padding:0 16px;font:400 15px ui-monospace,Menlo,monospace;letter-spacing:1px;color:var(--sub);border-radius:0}
 body.ios .paket .btns{grid-column:1/3;display:flex;flex-direction:column;gap:0;margin:0;align-items:stretch}
-body.ios .paket .btns .mini{background:transparent;border-radius:0;border-top:.5px solid #38383A;text-align:left;padding:13px 16px;font-size:16px;font-weight:400;color:#0A84FF}
+body.ios .paket .btns .mini{background:transparent;border-radius:0;border-top:.5px solid var(--sep);text-align:left;padding:13px 16px;font-size:16px;font-weight:400;color:var(--blue)}
 body.ios #codeIn{grid-column:1/3;margin:0;padding:8px 16px}
-body.ios #pktInfo{grid-column:1/3;margin:0;padding:10px 16px;border-top:.5px solid #38383A}
+body.ios #pktInfo{grid-column:1/3;margin:0;padding:10px 16px;border-top:.5px solid var(--sep)}
 body.ios #idleH{font-size:20px;margin-top:18px;text-align:left}
 body.ios #idleP{font-size:14px}
 body.ios .btn{width:100%;border-radius:14px;text-shadow:none;font-family:inherit;font-weight:600;font-size:17px;padding:15px;margin-top:12px}
 body.ios #startBtn+.btns{display:none}
-body.ios .mini,body.ios .chip{border:0;background:#2C2C2E;color:#0A84FF;border-radius:10px;font-family:inherit;font-weight:600}
-body.ios .counter{left:6px;top:8px;color:#0A84FF;font-weight:600;font-size:17px}
+body.ios .mini,body.ios .chip{border:0;background:var(--g2);color:var(--blue);border-radius:10px;font-family:inherit;font-weight:600}
+body.ios .counter{left:6px;top:8px;color:var(--blue);font-weight:600;font-size:17px}
 body.ios .timer{border:0;border-radius:999px;min-width:0;padding:4px 14px;right:4px;top:6px}
 body.ios .row{left:0;right:0;bottom:14px}
-body.ios .row input{background:#1C1C1E;border:0;border-radius:12px;margin-right:8px;font-family:inherit;font-size:20px}
+body.ios .row input{background:var(--g1);border:0;border-radius:12px;margin-right:8px;font-family:inherit;font-size:20px}
 body.ios .row button{border-radius:12px;font-family:inherit;text-shadow:none;font-size:16px;font-weight:600;padding:0 22px}
 body.ios #quiz{flex:1;display:flex;align-items:center;justify-content:center;margin-top:0}
 body.ios #startBtn{position:sticky;bottom:74px}
@@ -152,20 +155,20 @@ body.ios .big{font-family:-apple-system,'SF Pro Display',system-ui,sans-serif;fo
 body.ios #result{text-align:center}
 body.ios .score{font-weight:700;letter-spacing:-2px}
 body.ios .ver,body.ios .copy{display:none}
-body.ios .sheet{background:#1C1C1E}
-body.ios .st{background:#2C2C2E}
+body.ios .sheet{background:var(--g1)}
+body.ios .st{background:var(--g2)}
 body.ios .ins{background:rgba(10,132,255,.14)}
-body.ios .timer.low{background:#fff}
+body.ios .timer.low{background:#fff;color:#d12}
 .tabbar{display:none}
-body.ios .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;height:calc(62px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:rgba(28,28,30,.96);border-top:.5px solid #38383A;z-index:40;justify-content:space-around;align-items:center}
+body.ios .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;height:calc(62px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--tab);border-top:.5px solid var(--sep);z-index:40;justify-content:space-around;align-items:center}
 body.ios.inquiz .tabbar{display:none}
 body.ios.inquiz main{padding-bottom:8px}
-.tabbar button{background:none;border:0;color:#8E8E93;font:500 10px -apple-system,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;padding:6px 0;cursor:pointer}
-.tabbar button.a{color:#0A84FF}
+.tabbar button{background:none;border:0;color:var(--sub);font:500 10px -apple-system,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;padding:6px 0;cursor:pointer}
+.tabbar button.a{color:var(--blue)}
 .tabbar svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .hbar{display:flex;align-items:center;gap:6px;font-size:12px}.hbar i{display:block;height:8px;border-radius:4px;background:var(--accent)}
 </style>
-</head><body>
+</head><body class="ios t-hitam">
 <header>
   <div class="brand">
     <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="4" width="26" height="24" rx="3" fill="none" stroke="#fff" stroke-width="2.4"/><line x1="8" y1="4" x2="8" y2="28" stroke="#fff" stroke-width="2"/><line x1="16" y1="4" x2="16" y2="28" stroke="#fff" stroke-width="2"/><line x1="24" y1="4" x2="24" y2="28" stroke="#fff" stroke-width="2"/><line x1="3" y1="12" x2="29" y2="12" stroke="#fff" stroke-width="2"/><circle cx="8" cy="8" r="2.6" fill="#fff"/><circle cx="16" cy="8" r="2.6" fill="#fff"/><circle cx="24" cy="8" r="2.6" fill="#fff"/><circle cx="8" cy="17" r="2.4" fill="#fff"/><circle cx="8" cy="23" r="2.4" fill="#fff"/><circle cx="16" cy="17" r="2.4" fill="#fff"/><circle cx="16" cy="23" r="2.4" fill="#fff"/><circle cx="24" cy="20" r="2.4" fill="#fff"/></svg>
@@ -548,7 +551,7 @@ function analyze(qs,plan,kind){
 /*ENGINE-END*/
 
 /*APP-START*/
-const BUILD=24,VER='2.4',UPD_URL='https://raw.githubusercontent.com/omjhony/sempoa.apk/main/www/index.html';
+const BUILD=25,VER='2.5',UPD_URL='https://raw.githubusercontent.com/omjhony/sempoa.apk/main/www/index.html';
 const $=id=>document.getElementById(id);
 const DURATION=180,TARGET=DURATION/QCOUNT;
 let SESSIONS=3,MODE='bertahap',LVL=3;
@@ -617,7 +620,7 @@ function idleScreen(){
   show('idle');dots();
   $('chooser').classList.toggle('hide',session!==0||results.length>0);
   $('hdrR').textContent=`${SESSIONS} Sesi · ${MODE==='level'?'Level '+LVL:MODE_LABEL[MODE]}`;
-  $('title').textContent=document.body.classList.contains('ios')?'Sempoa':`PAKET / SESI ${session+1}`;
+  $('title').textContent='Sempoa';
   $('idleH').textContent=`Sesi ${session+1} dari ${SESSIONS}`;
   $('startBtn').textContent=session===0?'Start':`Start Sesi ${session+1}`;
   $('idleP').innerHTML=`<b>${PK.sess[session].label}</b><br>80 soal · 3 menit. Setelah Start ada hitungan mundur 3-2-1, lalu soal langsung tampil.`;
@@ -654,7 +657,7 @@ function finish(){
 function showResult(){
   const r=results[results.length-1],last=results.length===SESSIONS;
   show('result');dots();
-  $('title').textContent=document.body.classList.contains('ios')?`Sesi ${r.s+1} selesai`:`PAKET / SESI ${r.s+1} SELESAI`;
+  $('title').textContent=`Sesi ${r.s+1} selesai`;
   const acc=r.answered?Math.round(r.correct/r.answered*100):0;
   let h=`<h2>${r.used>=DURATION?'Waktu habis – soal ditutup':'Semua 80 soal terjawab'}</h2><div class="score">${r.correct} / ${QCOUNT}</div>
   <p>Dijawab ${r.answered} · Benar ${r.correct} · Salah ${r.wrong} · Belum dijawab ${r.unanswered} · Akurasi ${acc}%</p>
@@ -855,9 +858,9 @@ $('useCode').onclick=()=>{$('codeIn').classList.toggle('hide');$('codeField').fo
 $('codeOk').onclick=applyCode;
 $('codeField').addEventListener('keydown',e=>{if(e.key==='Enter')applyCode()});
 $('anaBtn').onclick=()=>{anaS=0;anaTab='bp';anaView()};
-const THEMES=['gelap','terang','iphone'],TNAME={gelap:'Gelap',terang:'Terang',iphone:'iPhone'};
-function applyTheme(t){document.body.classList.toggle('light',t==='terang');document.body.classList.toggle('ios',t==='iphone');if(!running&&!$('idle').classList.contains('hide'))$('title').textContent=t==='iphone'?'Sempoa':`PAKET / SESI ${session+1}`;$('themeBtn').textContent='◐ '+TNAME[t];try{localStorage.setItem('sempoaTheme',t)}catch(e){}}
-let THEME='gelap';try{THEME=localStorage.getItem('sempoaTheme')||'gelap';if(!THEMES.includes(THEME))THEME='gelap'}catch(e){}
+const THEMES=['hitam','terang','gelap'],TNAME={hitam:'Hitam',terang:'Terang',gelap:'Gelap'};
+function applyTheme(t){document.body.classList.remove('light','t-hitam','t-terang','t-gelap');document.body.classList.add('ios','t-'+t);$('themeBtn').textContent='◐ '+TNAME[t];try{localStorage.setItem('sempoaTheme',t)}catch(e){}}
+let THEME='hitam';try{THEME=localStorage.getItem('sempoaTheme')||'hitam';if(THEME==='iphone')THEME='hitam';if(!THEMES.includes(THEME))THEME='hitam'}catch(e){}
 applyTheme(THEME);
 $('themeBtn').onclick=()=>{THEME=THEMES[(THEMES.indexOf(THEME)+1)%THEMES.length];applyTheme(THEME)};
 $('histBtn').onclick=riwayat;
