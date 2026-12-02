@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>var BUNDLED=28;(function(){try{if(window.__OTA)return;var h=localStorage.getItem('sempoaOTA');if(!h)return;if(localStorage.getItem('sempoaBoot')==='pending'){localStorage.removeItem('sempoaOTA');localStorage.removeItem('sempoaBoot');return}var m=h.match(/const BUILD=(\d+)/);if(!m||+m[1]<=BUNDLED){localStorage.removeItem('sempoaOTA');return}localStorage.setItem('sempoaBoot','pending');document.open();document.write(h.replace('<head>','<head><script>window.__OTA=1<\/script>'));document.close()}catch(e){}})()</script>
+<script>var BUNDLED=29;(function(){try{if(window.__OTA)return;var h=localStorage.getItem('sempoaOTA');if(!h)return;if(localStorage.getItem('sempoaBoot')==='pending'){localStorage.removeItem('sempoaOTA');localStorage.removeItem('sempoaBoot');return}var m=h.match(/const BUILD=(\d+)/);if(!m||+m[1]<=BUNDLED){localStorage.removeItem('sempoaOTA');return}localStorage.setItem('sempoaBoot','pending');document.open();document.write(h.replace('<head>','<head><script>window.__OTA=1<\/script>'));document.close()}catch(e){}})()</script>
 <title>Latihan Sempoa – 3 Sesi</title>
 <style>@font-face{font-family:'Mulish';font-weight:400;src:url(fonts/mulish-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Mulish';font-weight:700;src:url(fonts/mulish-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Mulish';font-weight:800;src:url(fonts/mulish-latin-800-normal.woff2) format('woff2')}@font-face{font-family:'Patrick Hand';font-weight:400;src:url(fonts/patrick-hand-latin-400-normal.woff2) format('woff2')}
 *{box-sizing:border-box}
@@ -603,7 +603,7 @@ function analyze(qs,plan,kind){
 const ICP={"shuffle": "<path d=\"M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5\"/>", "key": "<circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"m10.8 12.2 9.2-9.2M16 7l3 3\"/>", "chart": "<path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/>", "copy": "<rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V6a2 2 0 0 1 2-2h9\"/>", "down": "<path d=\"M12 4v12m0 0-4-4m4 4 4-4M5 20h14\"/>", "trash": "<path d=\"M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13\"/>", "refresh": "<path d=\"M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7\"/>", "undo": "<path d=\"M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3\"/>", "check": "<path d=\"m5 12 5 5 9-10\"/>", "list": "<path d=\"M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01\"/>"};
 const IC=n=>`<svg class="ic" viewBox="0 0 24 24">${ICP[n]}</svg>`;
 if(window.__OTA){document.querySelectorAll('head>*,body>*').forEach(n=>n.setAttribute('data-k','1'));document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('head>*:not([data-k]),body>*:not([data-k])').forEach(n=>n.remove()))}
-const BUILD=28,VER='2.8',UPD_URL='https://raw.githubusercontent.com/omjhony/sempoa.apk/main/www/index.html';
+const BUILD=29,VER='2.9',UPD_URL='https://raw.githubusercontent.com/omjhony/sempoa.apk/main/www/index.html';
 const $=id=>document.getElementById(id);
 const DURATION=180,TARGET=DURATION/QCOUNT;
 let SESSIONS=3,MODE='bertahap',LVL=3;
@@ -826,6 +826,16 @@ function wireBackup(){
     const cur=hLoad(),seen=new Set(cur.map(x=>x.t));let add=0;ok.forEach(x=>{if(x.f&&(typeof x.f!=='object'||Array.isArray(x.f)||!Object.values(x.f).every(v=>Array.isArray(v)&&v.length===3&&v.every(Number.isFinite))))delete x.f;if(x.w)x.w=Array.isArray(x.w)?x.w.filter(w=>w&&Array.isArray(w.t)&&w.t.every(Number.isInteger)&&Number.isFinite(w.m)).slice(0,15):undefined;if(!seen.has(x.t)){cur.push(x);add++}});cur.sort((p,q)=>p.t-q.t);hSave(cur);M.textContent=add+' sesi dipulihkan';setTimeout(riwayat,700)}catch(e){M.textContent='Teks cadangan tidak valid'}};
   let armed=false;$('bkDel').onclick=()=>{if(!armed){armed=true;M.textContent='Ketuk sekali lagi untuk menghapus semua riwayat';return}try{localStorage.removeItem(HKEY)}catch(e){}riwayat()};
 }
+function trendCard(H){
+  if(H.length<4)return `<div class="sec">Tren kemampuan</div><div class="sub">Butuh minimal 4 sesi untuk melihat naik atau turun. Sekarang ${H.length} sesi.</div>`;
+  const n=Math.min(5,Math.floor(H.length/2)),cur=H.slice(-n),prev=H.slice(-2*n,-n);
+  const m=(L,f)=>L.reduce((s,x)=>s+f(x),0)/L.length;
+  const M=[['Jumlah benar',x=>x.o,1,2,v=>v.toFixed(1),0],['Akurasi',x=>x.a?x.o/x.a*100:0,1,2,v=>Math.round(v)+'%',0],['Tempo/soal',x=>x.a?x.m/x.a/1000:0,-1,.1,v=>v.toFixed(2)+' dtk',0]];
+  let sc=0;const rows=M.map(([nm,f,dir,th,fm])=>{const a=m(prev,f),b=m(cur,f),d=(b-a)*dir,s=d>th?1:d<-th?-1:0;sc+=s;
+    return `<div class="li"><span>${nm}</span><b style="color:${s>0?'#30D158':s<0?'#FF453A':'inherit'}">${fm(a)} → ${fm(b)} ${s>0?'▲':s<0?'▼':'●'}</b></div>`});
+  const v=sc>=2?['Naik','#30D158','▲']:sc<=-2?['Turun','#FF453A','▼']:sc>0?['Cenderung naik','#30D158','▲']:sc<0?['Cenderung turun','#FF453A','▼']:['Stabil','#FFB347','●'];
+  return `<div class="sec">Tren kemampuan</div><div class="grp" style="text-align:center"><div style="padding:14px 10px 8px;font-size:26px;font-weight:700;color:${v[1]}">${v[2]} ${v[0]}</div><div class="sub" style="padding:0 12px 10px">${n} sesi terakhir dibanding ${n} sesi sebelumnya</div>${rows.join('')}</div><div class="sub">Hasil paling adil jika level yang dipakai sama. Pindah ke level lebih sulit bisa membuat angka tampak turun.</div>`;
+}
 function riwayat(){
   const H=hLoad();
   if(!H.length){openM('Riwayat & Grafik','<div class="ins">Belum ada riwayat. Selesaikan satu sesi dan hasilnya otomatis tersimpan di HP ini, lengkap dengan grafik perkembangan.</div>'+backupBox());wireBackup();return}
@@ -837,6 +847,7 @@ function riwayat(){
   const best=H.reduce((p,x)=>x.o>p.o?x:p,H[0]),totQ=H.reduce((s,x)=>s+x.a,0);
   const minAcc=Math.min(...D.map(d=>d.acc)),accMin=Math.max(0,Math.floor((minAcc-5)/10)*10),spMax=Math.max(4,Math.ceil(Math.max(...D.map(d=>d.sp))));
   let h=`<div class="stats"><div class="st"><b>${H.length}</b><span>sesi tersimpan</span></div><div class="st"><b>${best.o}</b><span>rekor benar (${dayLab(dayKey(best.t))})</span></div><div class="st"><b>${streak}</b><span>hari berturut-turut</span></div><div class="st"><b>${totQ}</b><span>soal dikerjakan</span></div></div>`;
+  h+=trendCard(H);
   h+=`<div class="sec">Jumlah benar per sesi (rata-rata harian)</div>`+lineSvg(D.map(d=>d.o),labs,{min:0,max:80,fmt:v=>Math.round(v),label:'Jumlah benar per sesi'});
   h+=`<div class="sec">Akurasi (%)</div>`+lineSvg(D.map(d=>d.acc),labs,{min:accMin,max:100,fmt:v=>Math.round(v),label:'Akurasi harian'});
   h+=`<div class="sec">Tempo (detik per soal)</div>`+lineSvg(D.map(d=>d.sp),labs,{min:0,max:spMax,fmt:v=>v.toFixed(v%1?2:0),target:TARGET,label:'Tempo harian dibanding target'});
