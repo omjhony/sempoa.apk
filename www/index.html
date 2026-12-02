@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>var BUNDLED=25;(function(){try{if(window.__OTA)return;var h=localStorage.getItem('sempoaOTA');if(!h)return;if(localStorage.getItem('sempoaBoot')==='pending'){localStorage.removeItem('sempoaOTA');localStorage.removeItem('sempoaBoot');return}var m=h.match(/const BUILD=(\d+)/);if(!m||+m[1]<=BUNDLED){localStorage.removeItem('sempoaOTA');return}localStorage.setItem('sempoaBoot','pending');document.open();document.write(h.replace('<head>','<head><script>window.__OTA=1<\/script>'));document.close()}catch(e){}})()</script>
+<script>var BUNDLED=26;(function(){try{if(window.__OTA)return;var h=localStorage.getItem('sempoaOTA');if(!h)return;if(localStorage.getItem('sempoaBoot')==='pending'){localStorage.removeItem('sempoaOTA');localStorage.removeItem('sempoaBoot');return}var m=h.match(/const BUILD=(\d+)/);if(!m||+m[1]<=BUNDLED){localStorage.removeItem('sempoaOTA');return}localStorage.setItem('sempoaBoot','pending');document.open();document.write(h.replace('<head>','<head><script>window.__OTA=1<\/script>'));document.close()}catch(e){}})()</script>
 <title>Latihan Sempoa – 3 Sesi</title>
 <style>@font-face{font-family:'Mulish';font-weight:400;src:url(fonts/mulish-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Mulish';font-weight:700;src:url(fonts/mulish-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Mulish';font-weight:800;src:url(fonts/mulish-latin-800-normal.woff2) format('woff2')}@font-face{font-family:'Patrick Hand';font-weight:400;src:url(fonts/patrick-hand-latin-400-normal.woff2) format('woff2')}
 *{box-sizing:border-box}
@@ -174,7 +174,7 @@ body.ios.inquiz main{padding-bottom:8px}
     <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="4" width="26" height="24" rx="3" fill="none" stroke="#fff" stroke-width="2.4"/><line x1="8" y1="4" x2="8" y2="28" stroke="#fff" stroke-width="2"/><line x1="16" y1="4" x2="16" y2="28" stroke="#fff" stroke-width="2"/><line x1="24" y1="4" x2="24" y2="28" stroke="#fff" stroke-width="2"/><line x1="3" y1="12" x2="29" y2="12" stroke="#fff" stroke-width="2"/><circle cx="8" cy="8" r="2.6" fill="#fff"/><circle cx="16" cy="8" r="2.6" fill="#fff"/><circle cx="24" cy="8" r="2.6" fill="#fff"/><circle cx="8" cy="17" r="2.4" fill="#fff"/><circle cx="8" cy="23" r="2.4" fill="#fff"/><circle cx="16" cy="17" r="2.4" fill="#fff"/><circle cx="16" cy="23" r="2.4" fill="#fff"/><circle cx="24" cy="20" r="2.4" fill="#fff"/></svg>
     <span>Latihan Sempoa</span>
   </div>
-  <div class="t" id="title">PAKET / SESI 1</div>
+  <div class="t" id="title">Sempoa</div>
   <div class="r"><span class="info" id="hdrR">3 Sesi</span><button id="themeBtn" type="button" title="Ganti tema">◐ Tema</button></div>
 </header>
 <main>
@@ -551,7 +551,7 @@ function analyze(qs,plan,kind){
 /*ENGINE-END*/
 
 /*APP-START*/
-const BUILD=25,VER='2.5',UPD_URL='https://raw.githubusercontent.com/omjhony/sempoa.apk/main/www/index.html';
+const BUILD=26,VER='2.6',UPD_URL='https://raw.githubusercontent.com/omjhony/sempoa.apk/main/www/index.html';
 const $=id=>document.getElementById(id);
 const DURATION=180,TARGET=DURATION/QCOUNT;
 let SESSIONS=3,MODE='bertahap',LVL=3;
