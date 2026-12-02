@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -33,3 +35,10 @@ jobs:
         with:
           name: sempoa-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+      - name: Rilis APK (link unduh langsung)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk sempoa.apk
+          gh release delete terbaru --cleanup-tag -y -R "$GITHUB_REPOSITORY" || true
+          gh release create terbaru sempoa.apk -R "$GITHUB_REPOSITORY" --title "Sempoa (terbaru)" --notes "APK dari commit ${GITHUB_SHA::7}"
