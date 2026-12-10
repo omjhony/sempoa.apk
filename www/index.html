@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>var BUNDLED=30;(function(){try{if(window.__OTA)return;var h=localStorage.getItem('sempoaOTA');if(!h)return;if(localStorage.getItem('sempoaBoot')==='pending'){localStorage.removeItem('sempoaOTA');localStorage.removeItem('sempoaBoot');return}var m=h.match(/const BUILD=(\d+)/);if(!m||+m[1]<=BUNDLED){localStorage.removeItem('sempoaOTA');return}localStorage.setItem('sempoaBoot','pending');document.open();document.write(h.replace('<head>','<head><script>window.__OTA=1<\/script>'));document.close()}catch(e){}})()</script>
+<script>var BUNDLED=31;(function(){try{if(window.__OTA)return;var h=localStorage.getItem('sempoaOTA');if(!h)return;if(localStorage.getItem('sempoaBoot')==='pending'){localStorage.removeItem('sempoaOTA');localStorage.removeItem('sempoaBoot');return}var m=h.match(/const BUILD=(\d+)/);if(!m||+m[1]<=BUNDLED){localStorage.removeItem('sempoaOTA');return}localStorage.setItem('sempoaBoot','pending');document.open();document.write(h.replace('<head>','<head><script>window.__OTA=1<\/script>'));document.close()}catch(e){}})()</script>
 <title>Latihan Sempoa – 3 Sesi</title>
 <style>@font-face{font-family:'Mulish';font-weight:400;src:url(fonts/mulish-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Mulish';font-weight:700;src:url(fonts/mulish-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Mulish';font-weight:800;src:url(fonts/mulish-latin-800-normal.woff2) format('woff2')}@font-face{font-family:'Patrick Hand';font-weight:400;src:url(fonts/patrick-hand-latin-400-normal.woff2) format('woff2')}
 *{box-sizing:border-box}
@@ -269,6 +269,7 @@ body.ios .stats .st{border-radius:14px}
 <div class="copy">Latihan mandiri pola sempoa · soal disusun dengan simulasi manik atas–bawah (teman kecil, teman besar, teman campuran)</div>
 <nav class="tabbar" id="tabbar" aria-label="Menu utama">
 <button type="button" data-a="home" class="a"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg>Latihan</button>
+<button type="button" data-a="fix"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></svg>Perbaiki</button>
 <button type="button" data-a="graf"><svg viewBox="0 0 24 24"><polyline points="3,17 9,11 13,15 21,6"/><polyline points="15,6 21,6 21,12"/></svg>Grafik</button>
 <button type="button" data-a="hist"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Riwayat</button>
 <button type="button" data-a="upd"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>Update</button>
@@ -450,7 +451,7 @@ function verifyQ(q){
 let FOCUS={f:{}};
 function scoreCand(q,ctx){
   let sc=0;
-  for(const id of q.fid)sc+=3/(1+(ctx.f[id]||0))+4*(FOCUS.f[id]||0);
+  for(const id of q.fid)sc+=3/(1+(ctx.f[id]||0))+9*(FOCUS.f[id]||0);
   let avg=0;for(let d=1;d<=9;d++)avg+=ctx.dig[d]/DIGW[d];avg/=9;
   for(const dg of q.digs){const r=ctx.dig[dg]/DIGW[dg];sc+=2.6*(avg-r)/(avg+3)}
   sc-=1.2*(ctx.ans[q.a]||0);
@@ -503,7 +504,7 @@ function buildSession(plan){
   const ctx={dig:Array(10).fill(0),f:{},ans:{},sig:{},seen:new Set()};
   const out=[];
   for(const s of shuffle(slots)){
-    let cands=makeCands(s,Object.keys(FOCUS.f).length?48:16,ctx);
+    let cands=makeCands(s,Object.keys(FOCUS.f).length?96:16,ctx);
     if(!cands.length){const q=candSingle(TIERS[2],3,{},3,s.tier)||candSingle(TIERS[1],3,{},3,s.tier);cands=[q]}
     let best=null,bs=-1e9;
     for(const q of cands){const sc=scoreCand(q,ctx);if(sc>bs){bs=sc;best=q}}
@@ -604,7 +605,7 @@ function analyze(qs,plan,kind){
 const ICP={"shuffle": "<path d=\"M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5\"/>", "key": "<circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"m10.8 12.2 9.2-9.2M16 7l3 3\"/>", "chart": "<path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/>", "copy": "<rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V6a2 2 0 0 1 2-2h9\"/>", "down": "<path d=\"M12 4v12m0 0-4-4m4 4 4-4M5 20h14\"/>", "trash": "<path d=\"M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13\"/>", "refresh": "<path d=\"M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7\"/>", "undo": "<path d=\"M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3\"/>", "check": "<path d=\"m5 12 5 5 9-10\"/>", "list": "<path d=\"M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01\"/>"};
 const IC=n=>`<svg class="ic" viewBox="0 0 24 24">${ICP[n]}</svg>`;
 if(window.__OTA){document.querySelectorAll('head>*,body>*').forEach(n=>n.setAttribute('data-k','1'));document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('head>*:not([data-k]),body>*:not([data-k])').forEach(n=>n.remove()))}
-const BUILD=30,VER='2.10',UPD_URL='https://raw.githubusercontent.com/omjhony/sempoa.apk/main/www/index.html';
+const BUILD=31,VER='2.11',UPD_URL='https://raw.githubusercontent.com/omjhony/sempoa.apk/main/www/index.html';
 const $=id=>document.getElementById(id);
 const DURATION=180,TARGET=DURATION/QCOUNT;
 let SESSIONS=3,MODE='bertahap',LVL=3;
@@ -635,17 +636,29 @@ function sessLabel(si){
   const t=(MODE==='level'||MODE==='fokus')?LVL:1+Math.round((SESSIONS>1?si/(SESSIONS-1):1)*4);
   return `${MODE==='fokus'?'Fokus · ':''}Level ${t} · ${LV_NAME[t]}`;
 }
+/* Drill berkelompok: soal dengan rumus terlemah dimunculkan 3-4 berturut-turut, disebar di sepanjang sesi */
+function drill(qs){
+  const top=Object.keys(FOCUS.f).filter(i=>FOCUS.f[i]>=.7),main=q=>{let b=null;for(const id of q.fid)if(top.includes(id)&&(!b||FOCUS.f[id]>FOCUS.f[b]))b=id;return b};
+  const by={},rest=[];qs.forEach((q,i)=>{const m=i>=4?main(q):null;m?(by[m]=by[m]||[]).push(q):rest.push(q)});
+  const cl=[];Object.keys(by).sort((a,b)=>FOCUS.f[b]-FOCUS.f[a]).forEach(id=>{const L=by[id];for(let i=0;i<L.length;i+=4){const c=L.slice(i,i+4);if(c.length<3&&cl.length)cl[cl.length-1].push(...c);else cl.push(c)}});
+  if(!cl.length)return qs;
+  const g=shuffle(cl),head=qs.slice(0,4),body=rest.filter(q=>!head.includes(q)),gap=Math.max(2,Math.floor(body.length/(g.length+1))),out=head.slice();
+  let bi=0;g.forEach(c=>{for(let k=0;k<gap&&bi<body.length;k++)out.push(body[bi++]);for(let i=1;i<c.length;i++)if(c[i].a===c[i-1].a){const j=c.findIndex((x,k)=>k>i&&x.a!==c[i-1].a);if(j>0)[c[i],c[j]]=[c[j],c[i]]}out.push(...c)});
+  while(bi<body.length)out.push(body[bi++]);
+  return out.length===qs.length?out:qs;
+}
 let FOCUSINFO=null;
 function buildPacket(){
   SEED=codeStr();R=mulberry32(hashStr(SEED));
   FOCUS={f:{}};FOCUSINFO=null;let rp=[];
-  if(MODE==='fokus'){FOCUSINFO=focusStats();FOCUSINFO.out.filter(x=>x.sc>.25).slice(0,10).forEach(x=>{FOCUS.f[x.id]=Math.min(1,x.sc/2.2)});rp=replayQs(Math.round(QCOUNT*.12)*SESSIONS,LVL)}
-  const t0=performance.now(),kind=MODE==='campur'?'acak':'ramp',sess=[];
+  if(MODE==='fokus'){FOCUSINFO=focusStats();const fe=feasibleIds(LVL),W=[1,.9,.8,.7,.55,.45,.35,.25];FOCUSINFO.out.filter(x=>x.sc>.25&&fe.has(x.id)).slice(0,8).forEach((x,i)=>{FOCUS.f[x.id]=W[i]});rp=replayQs(Math.round(QCOUNT*.12)*SESSIONS,LVL)}
+  const t0=performance.now(),kind=(MODE==='campur'||MODE==='fokus')?'acak':'ramp',sess=[];
   for(let si=0;si<SESSIONS;si++){
     const plan=planFor(si);
     const raw=buildSession(plan);
     if(rp.length){const take=rp.splice(0,Math.round(QCOUNT*.12)),used=new Set(raw.map(q=>q.t.join())),pos=shuffle(raw.map((_,i)=>i));take.forEach((q,j)=>{if(!used.has(q.t.join()))raw[pos[j]]=q})}
-    const qs=arrange(raw,kind);
+    let qs=arrange(raw,kind);
+    if(MODE==='fokus'&&Object.keys(FOCUS.f).length)qs=drill(qs);
     sess.push({qs,an:analyze(qs,plan,kind),label:sessLabel(si),kind});
   }
   R=Math.random;
@@ -668,7 +681,7 @@ function syncUI(){
 function refreshPacket(){
   buildPacket();syncUI();
   $('codeTxt').textContent=PK.code;
-  $('modeDesc').textContent=MODE==='fokus'?(FOCUSINFO&&FOCUSINFO.sessions>=2&&Object.keys(FOCUS.f).length?'Fokus pada rumus yang paling lemah dan lambat di riwayat Anda, ditambah soal salah yang diulang.':'Butuh riwayat minimal 2 sesi. Sementara memakai soal level biasa.'):MODE_DESC[MODE];
+  $('modeDesc').textContent=MODE==='fokus'?(FOCUSINFO&&FOCUSINFO.sessions>=2&&Object.keys(FOCUS.f).length?'Drill: rumus terlemah/terlambat di riwayat Anda muncul berkelompok 3–4 soal berturut-turut (±85%), ditambah soal lambat/salah diulang.':'Butuh riwayat minimal 2 sesi. Sementara memakai soal level biasa.'):MODE_DESC[MODE];
   $('modeDesc').classList.toggle('show',MODE==='fokus');
   const all=PK.sess.flatMap(s=>s.qs),st=PK.sess.reduce((a,s)=>a+s.an.steps,0),f=PK.sess.reduce((a,s)=>a+s.an.formulaPct*s.an.steps,0);
   const pass=PK.sess.reduce((a,s)=>a+s.an.pass,0),tot=PK.sess.reduce((a,s)=>a+s.an.checks.length,0);
@@ -808,7 +821,7 @@ function focusStats(){
   const R=hLoad().slice(-40),F={};let tm=0,tn=0,ses=0;
   R.forEach(x=>{tm+=x.m;tn+=x.a;if(x.f&&typeof x.f==='object'){ses++;for(const id in x.f){const v=x.f[id];if(!Array.isArray(v))continue;const o=F[id]||(F[id]=[0,0,0]);o[0]+=v[0];o[1]+=v[1];o[2]+=v[2]}}});
   const med=tn?tm/tn:0,out=[];
-  for(const id in F){const [n,ok,ms]=F[id];if(n<3)continue;const acc=ok/n,avg=ms/n;out.push({id,n,acc,sec:avg/1000,sc:(1-acc)*3+Math.max(0,avg/med-1)*1.5+(avg>TARGET*1400?.4:0)})}
+  for(const id in F){const [n,ok,ms]=F[id];if(n<3)continue;const acc=ok/n,avg=ms/n;out.push({id,n,acc,sec:avg/1000,sc:(1-acc)*3+Math.max(0,avg/med-1)*2.8+(avg>TARGET*1400?.5:0)})}
   out.sort((a,b)=>b.sc-a.sc);return{out,med,sessions:ses};
 }
 function replayQs(n,tier){
@@ -836,6 +849,18 @@ function trendCard(H){
     return `<div class="li"><span>${nm}</span><b style="color:${s>0?'#30D158':s<0?'#FF453A':'inherit'}">${fm(a)} → ${fm(b)} ${s>0?'▲':s<0?'▼':'●'}</b></div>`});
   const v=sc>=2?['Naik','#30D158','▲']:sc<=-2?['Turun','#FF453A','▼']:sc>0?['Cenderung naik','#30D158','▲']:sc<0?['Cenderung turun','#FF453A','▼']:['Stabil','#FFB347','●'];
   return `<div class="sec">Tren kemampuan</div><div class="grp" style="text-align:center"><div style="padding:14px 10px 8px;font-size:26px;font-weight:700;color:${v[1]}">${v[2]} ${v[0]}</div><div class="sub" style="padding:0 12px 10px">${n} sesi terakhir dibanding ${n} sesi sebelumnya</div>${rows.join('')}</div><div class="sub">Hasil paling adil jika level yang dipakai sama. Pindah ke level lebih sulit bisa membuat angka tampak turun.</div>`;
+}
+function perbaiki(lv){
+  const H=hLoad(),fs=focusStats();
+  if(lv==null){const L=H.slice(-5).map(x=>+((x.l||'').match(/Level (\d)/)||[])[1]).filter(Boolean);const c={};L.forEach(v=>c[v]=(c[v]||0)+1);lv=+Object.keys(c).sort((a,b)=>c[b]-c[a]||b-a)[0]||2}
+  if(fs.sessions<2||!fs.out.length){openM('Perbaiki kelemahan','<div class="ins">Belum cukup data. Selesaikan minimal 2 sesi dulu. Setelah itu aplikasi membaca riwayat Anda dan menyusun latihan untuk rumus yang paling lemah dan lambat.</div>');return}
+  const fe=feasibleIds(lv),L=fs.out.filter(x=>x.sc>.25&&fe.has(x.id)).slice(0,5);
+  let h=`<div class="sub">Dibaca otomatis dari ${H.length} sesi terakhir. Sasaran: rumus yang paling lambat dan sering salah di level yang dipilih.</div><div class="sec">Level latihan</div><div class="grp" style="display:flex;padding:6px;gap:4px">`+[1,2,3,4,5].map(n=>`<button type="button" class="li" data-pl="${n}" style="justify-content:center;border:0;border-radius:10px;padding:10px 0;${n===lv?'background:var(--g2);font-weight:700':''}">${n}</button>`).join('')+`</div>`;
+  h+=L.length?`<div class="sec">Rumus yang akan diperbaiki</div><table class="mx"><tr><th>Rumus</th><th>Akurasi</th><th>Waktu</th></tr>`+L.map((x,i)=>`<tr><td class="k">${i+1}. ${esc(fmtF(x.id))}</td><td style="color:${x.acc<.8?'#ff7b7b':'inherit'}">${Math.round(x.acc*100)}%</td><td style="color:${x.sec*1000>fs.med*1.25?'#ffb347':'inherit'}">${x.sec.toFixed(2)}s</td></tr>`).join('')+`</table><div class="sub">Rata-rata tempo Anda ${(fs.med/1000).toFixed(2)} dtk per soal. Target kompetisi ${TARGET.toFixed(2)} dtk.</div>`:`<div class="ins">Tidak ada rumus yang menonjol lemah di Level ${lv}. Coba level lain.</div>`;
+  h+=`<div class="grp" style="margin-top:16px"><button class="li lk" id="plGo" type="button"><span class="bl">${IC('check')}Mulai perbaikan (3 sesi, Level ${lv})</span><i>›</i></button></div><div class="sub">Rumus terlemah muncul berkelompok 3\u20134 soal berturut-turut, ditambah soal lambat atau salah yang diulang.</div>`;
+  openM('Perbaiki kelemahan',h);
+  $('mBody').querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>perbaiki(+b.dataset.pl));
+  $('plGo').onclick=()=>{if(running)return;MODE='fokus';LVL=lv;SESSIONS=3;closeM();refreshPacket();idleScreen();start()};
 }
 function riwayat(g){
   const H=hLoad(),TT=g?'Grafik kemampuan':'Riwayat';
@@ -961,6 +986,7 @@ $('themeBtn').onclick=()=>{THEME=THEMES[(THEMES.indexOf(THEME)+1)%THEMES.length]
 $('histBtn').onclick=()=>riwayat();
 $('tabbar').onclick=e=>{const t=e.target.closest('button');if(!t)return;const x=t.dataset.a;
   if(x==='home'){closeM();if(!running)idleScreen()}
+  else if(x==='fix'){perbaiki();setTab('fix')}
   else if(x==='graf'){riwayat(true);setTab('graf')}
   else if(x==='hist'){riwayat();setTab('hist')}
   else if(x==='upd'){$('updBtn').click();setTab('upd')}
