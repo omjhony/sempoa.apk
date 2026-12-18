@@ -162,7 +162,16 @@ cd android && chmod +x gradlew && ./gradlew assembleDebug
 
 **Merilis pembaruan**: naikkan `BUILD` dan `VER` di `www/index.html` (`const BUILD=…,VER='…'`), commit ke `main`. Aplikasi lama membandingkan `BUILD` dengan versi di GitHub; jika lebih kecil, pembaruan ditawarkan. Lupa menaikkan `BUILD` berarti pembaruan tidak terdeteksi.
 
-**Catatan keamanan**: APK memakai kunci debug dan pembaruan OTA mengambil `index.html` dari repo ini, jadi kontrol atas cabang `main` setara kontrol atas aplikasi. Lindungi cabang tersebut.
+**Tanda tangan APK**: jika secret `KEYSTORE_BASE64` (isi file `.jks` dalam base64), `KEYSTORE_PASSWORD`, dan `KEY_ALIAS` ada di *Settings → Secrets and variables → Actions*, CI membangun APK rilis dan menandatanganinya dengan keystore Anda. Tanpa secret, CI memakai APK debug. Buat keystore sekali saja dan simpan cadangannya di tempat aman; jika hilang, pengguna tidak bisa memperbarui APK.
+
+```bash
+keytool -genkeypair -v -keystore release.jks -alias sempoa -keyalg RSA -keysize 2048 -validity 10000
+base64 -w0 release.jks   # tempel hasilnya ke secret KEYSTORE_BASE64
+```
+
+> Beralih dari kunci debug ke kunci rilis mengubah tanda tangan, sehingga Android menolak memasang di atas versi lama. Pengguna harus **mencadangkan riwayat**, mencopot aplikasi, lalu memasang APK baru.
+
+**Catatan keamanan**: pembaruan OTA mengambil `index.html` dari repo ini, jadi kontrol atas cabang `main` setara kontrol atas aplikasi. Aktifkan 2FA pada akun GitHub dan *branch protection* pada `main`.
 
 ## 10. Pertanyaan umum
 
