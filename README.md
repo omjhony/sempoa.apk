@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/icon.svg" width="120" alt="Logo Sempoa">
+<img src="assets/icon.png" width="140" alt="Logo Sempoa">
 
 # Sempoa
 
