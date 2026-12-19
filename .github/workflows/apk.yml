@@ -21,6 +21,7 @@ jobs:
           rm -rf android/app/src/main/res/mipmap-anydpi-v26
           for d in assets/android/mipmap-*; do
             n=$(basename $d)
+            mkdir -p android/app/src/main/res/$n
             cp $d/ic_launcher.png android/app/src/main/res/$n/ic_launcher.png
             cp $d/ic_launcher.png android/app/src/main/res/$n/ic_launcher_round.png
             cp $d/ic_launcher.png android/app/src/main/res/$n/ic_launcher_foreground.png
