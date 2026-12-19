@@ -634,7 +634,7 @@ function analyze(qs,plan,kind){
 const ICP={"trophy":"<path d='M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3'/>","bolt":"<path d='M13 2 4 14h7l-1 8 9-12h-7z'/>","up":"<path d='M12 19V5M5 12l7-7 7 7'/>","shuffle": "<path d=\"M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5\"/>", "key": "<circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"m10.8 12.2 9.2-9.2M16 7l3 3\"/>", "chart": "<path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/>", "copy": "<rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V6a2 2 0 0 1 2-2h9\"/>", "down": "<path d=\"M12 4v12m0 0-4-4m4 4 4-4M5 20h14\"/>", "trash": "<path d=\"M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13\"/>", "refresh": "<path d=\"M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7\"/>", "undo": "<path d=\"M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3\"/>", "check": "<path d=\"m5 12 5 5 9-10\"/>", "list": "<path d=\"M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01\"/>"};
 const IC=n=>`<svg class="ic" viewBox="0 0 24 24">${ICP[n]}</svg>`;
 if(window.__OTA){document.querySelectorAll('head>*,body>*').forEach(n=>n.setAttribute('data-k','1'));document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('head>*:not([data-k]),body>*:not([data-k])').forEach(n=>n.remove()))}
-const BUILD=35,VER='2.15',UPD_URL='https://raw.githubusercontent.com/omjhony/sempoa.apk/main/www/index.html';
+const BUILD=36,VER='2.16',UPD_URL='https://raw.githubusercontent.com/omjhony/sempoa.apk/main/www/index.html';
 const $=id=>document.getElementById(id);
 const DURATION=180,TARGET=DURATION/QCOUNT;
 let SESSIONS=3,MODE='bertahap',LVL=3;
@@ -1078,6 +1078,20 @@ function petunjuk(){
   <div class="sec">Jaga datamu</div>
   <div class="ins">Riwayat hanya tersimpan di HP ini. Jika aplikasi dicopot atau datanya dihapus, riwayat hilang. Buka <b>Riwayat → Salin cadangan</b>, kirim ke catatan atau WhatsApp, dan pulihkan lewat <b>Pulihkan</b> saat dibutuhkan.</div>`);
 }
+/* pembaruan otomatis: cek diam-diam saat dibuka (maks. tiap 6 jam), unduh, lalu tawarkan muat ulang */
+async function autoUpd(){
+  try{
+    const now=Date.now(),last=+localStorage.getItem('sempoaLastChk')||0;
+    if(now-last<216e5||!navigator.onLine)return;
+    localStorage.setItem('sempoaLastChk',String(now));
+    const r=await fetch(UPD_URL+'?t='+now,{cache:'no-store'});if(!r.ok)return;
+    const t=await r.text(),m=t.match(/const BUILD=(\d+),VER='([^']+)'/);
+    if(!m||t.length<30000||!/<\/html>\s*$/.test(t)||+m[1]<=BUILD)return;
+    localStorage.setItem('sempoaOTA',t);localStorage.setItem('sempoaBoot','ok');
+    const v=$('verTxt');v.innerHTML=`Versi ${m[2]} siap · <u>ketuk untuk muat ulang</u>`;v.style.cursor='pointer';
+    v.onclick=()=>{if(!running)location.reload()};
+  }catch(e){}
+}
 $('tabbar').onclick=e=>{const t=e.target.closest('button');if(!t)return;const x=t.dataset.a;
   if(x==='home'){closeM();if(!running)idleScreen()}
   else if(x==='fix'){perbaiki();setTab('fix')}
@@ -1094,6 +1108,7 @@ $('ans').addEventListener('input',e=>{e.target.value=e.target.value.replace(/[^0
 refreshPacket();
 $('verTxt').textContent=`versi ${VER} · build ${BUILD} · Paket Kompetisi`;
 try{localStorage.setItem('sempoaBoot','ok')}catch(e){}
+setTimeout(autoUpd,3000);
 try{if(!localStorage.getItem('sempoaHelp')){localStorage.setItem('sempoaHelp','1');petunjuk()}}catch(e){}
 /*APP-END*/
 
