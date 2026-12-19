@@ -16,6 +16,15 @@ jobs:
         with: {distribution: temurin, java-version: 17}
       - run: npm install
       - run: npx cap add android && npx cap sync android
+      - name: Ikon aplikasi
+        run: |
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
+          for d in assets/android/mipmap-*; do
+            n=$(basename $d)
+            cp $d/ic_launcher.png android/app/src/main/res/$n/ic_launcher.png
+            cp $d/ic_launcher.png android/app/src/main/res/$n/ic_launcher_round.png
+            cp $d/ic_launcher.png android/app/src/main/res/$n/ic_launcher_foreground.png
+          done
       - name: Layar tetap menyala selama latihan
         run: |
           cat > android/app/src/main/java/id/sempoa/latihan/MainActivity.java <<'EOF'

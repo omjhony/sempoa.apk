@@ -1,6 +1,8 @@
 <div align="center">
 
-# 🧮 Sempoa
+<img src="assets/icon.svg" width="120" alt="Logo Sempoa">
+
+# Sempoa
 
 **Latihan hitung mental pola sempoa di HP Android.**
 Soal otomatis · berwaktu · riwayat & grafik perkembangan · bisa offline
