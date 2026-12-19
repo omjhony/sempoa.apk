@@ -27,6 +27,21 @@ Soal otomatis · berwaktu · riwayat & grafik perkembangan · bisa offline
 | 🔑 **Kode paket** | Kode yang sama = soal yang sama, cocok untuk kelas atau les |
 | 🔒 **Privasi** | Tanpa akun, tanpa iklan, data hanya di HP Anda |
 
+## 👨‍👩‍👧 Untuk orang tua
+
+Kenapa aplikasi ini layak dipilih untuk anak berlatih:
+
+- 🛡️ **Aman:** tanpa iklan, tanpa akun, tanpa pembelian di dalam aplikasi, dan tanpa tautan keluar. Anak bisa berlatih sendiri tanpa terganggu.
+- 🔒 **Privasi terjaga:** hasil latihan hanya tersimpan di HP Anda dan tidak dikirim ke mana pun.
+- 📶 **Bisa offline:** cocok untuk perjalanan atau tempat tanpa sinyal.
+- 🪜 **Bertahap:** lima level, dari Dasar sampai Kompetisi. Mode *Mudah → Sulit* menaikkan tingkat otomatis.
+- ⏱️ **Singkat:** satu sesi hanya 3 menit, mudah dijadikan kebiasaan harian.
+- 📈 **Terpantau:** grafik menunjukkan apakah akurasi dan tempo membaik, dan menu *Perbaiki* menunjuk rumus yang masih lemah.
+- 🔑 **Bisa bareng:** bagikan kode paket agar kakak, adik, atau teman les berlatih dengan soal yang sama.
+- 🆓 **Gratis.**
+
+> Tips mendampingi: pujilah kenaikan akurasi lebih dulu daripada kecepatan. Kecepatan akan menyusul. Aplikasi ini pelengkap latihan, bukan pengganti guru atau kursus sempoa.
+
 ## 📲 Pasang dalam 1 menit
 
 1. Buka **[Releases → Sempoa (terbaru)](../../releases/tag/terbaru)**.
@@ -62,6 +77,7 @@ Soal otomatis · berwaktu · riwayat & grafik perkembangan · bisa offline
 | 📈 **Grafik** | Tren kemampuan, jumlah benar, akurasi, tempo, performa per kategori |
 | 📋 **Riwayat** | Daftar sesi, rumus lemah, dan cadangan data |
 | 🔄 **Update** | Memperbarui aplikasi tanpa memasang ulang |
+| ❓ **Panduan** | Petunjuk penggunaan di dalam aplikasi |
 | 🌗 **Tema** | Hitam, Terang, atau Gelap |
 
 Fitur tambahan: **Analisis paket** (kurva kesulitan, peta cakupan rumus, kunci jawaban yang bisa disalin) dan **animasi piala** untuk rekor baru.
