@@ -276,6 +276,7 @@ html{--x:0}
       </div>
       <h2 id="idleH">Sesi 1</h2>
       <p id="idleP"></p>
+      <div class="sub" id="streak" style="text-align:center"></div>
       <button class="btn" id="startBtn">Start</button>
       <div class="btns"><button class="mini" id="histBtn" type="button">📈 Riwayat &amp; Grafik</button><button class="mini" id="updBtn" type="button">🔄 Pembaruan</button><button class="mini" id="helpBtn" type="button">❓ Petunjuk</button></div>
     </div>
@@ -634,7 +635,7 @@ function analyze(qs,plan,kind){
 const ICP={"trophy":"<path d='M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3'/>","bolt":"<path d='M13 2 4 14h7l-1 8 9-12h-7z'/>","up":"<path d='M12 19V5M5 12l7-7 7 7'/>","shuffle": "<path d=\"M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5\"/>", "key": "<circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"m10.8 12.2 9.2-9.2M16 7l3 3\"/>", "chart": "<path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/>", "copy": "<rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V6a2 2 0 0 1 2-2h9\"/>", "down": "<path d=\"M12 4v12m0 0-4-4m4 4 4-4M5 20h14\"/>", "trash": "<path d=\"M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13\"/>", "refresh": "<path d=\"M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7\"/>", "undo": "<path d=\"M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3\"/>", "check": "<path d=\"m5 12 5 5 9-10\"/>", "list": "<path d=\"M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01\"/>"};
 const IC=n=>`<svg class="ic" viewBox="0 0 24 24">${ICP[n]}</svg>`;
 if(window.__OTA){document.querySelectorAll('head>*,body>*').forEach(n=>n.setAttribute('data-k','1'));document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('head>*:not([data-k]),body>*:not([data-k])').forEach(n=>n.remove()))}
-const BUILD=36,VER='2.16',UPD_URL='https://raw.githubusercontent.com/omjhony/sempoa.apk/main/www/index.html';
+const BUILD=37,VER='2.17',UPD_URL='https://raw.githubusercontent.com/omjhony/sempoa.apk/main/www/index.html';
 const $=id=>document.getElementById(id);
 const DURATION=180,TARGET=DURATION/QCOUNT;
 let SESSIONS=3,MODE='bertahap',LVL=3;
@@ -717,12 +718,32 @@ function refreshPacket(){
   $('pktInfo').innerHTML=`${all.length} soal unik · ${Math.round(f/st*100)}% langkah berupa rumus · ${pass}/${tot} uji mutu lolos · disusun ${PK.ms} ms`;
   idleScreen();
 }
+/* streak latihan harian dari riwayat; hari ini atau kemarin masih menjaga rangkaian */
+function streakInfo(){
+  const H=hLoad(),ks=[...new Set(H.map(x=>dayKey(x.t)))].sort(),set=new Set(ks);
+  const prev=k=>{const[y,m,d]=k.split('-').map(Number);return dayKey(new Date(y,m-1,d-1).getTime())};
+  const today=dayKey(Date.now());let k=set.has(today)?today:prev(today),cur=0;
+  while(set.has(k)){cur++;k=prev(k)}
+  let best=0,run=0,last='';ks.forEach(d=>{run=last&&prev(d)===last?run+1:1;if(run>best)best=run;last=d});
+  return{cur,best,n:H.filter(x=>dayKey(x.t)===today).length}
+}
+function streakTxt(){
+  const t=streakInfo();
+  if(!t.best)return 'Selesaikan satu sesi untuk memulai rangkaian latihan harian.';
+  return `🔥 ${t.cur} hari beruntun · hari ini ${t.n} sesi · terbaik ${t.best} hari`+(t.cur>0&&!t.n?'<br>Latihan hari ini agar rangkaian tidak putus.':'');
+}
+async function bagikan(r,acc,av){
+  const t=streakInfo(),txt=`Latihan Sempoa · Sesi ${r.s+1} dari ${SESSIONS}\nBenar ${r.correct} dari ${QCOUNT} (akurasi ${acc}%), tempo ${av.toFixed(2)} dtk/soal\n🔥 ${t.cur} hari beruntun\nKode paket: ${PK.code}`;
+  try{if(navigator.share){await navigator.share({text:txt});return 'Dibagikan'}await navigator.clipboard.writeText(txt);return 'Teks hasil disalin'}
+  catch(e){return e&&e.name==='AbortError'?'':'Gagal membagikan'}
+}
 function idleScreen(){
   show('idle');dots();
   $('chooser').classList.toggle('hide',session!==0||results.length>0);
   $('hdrR').textContent=`${SESSIONS} Sesi · ${MODE==='level'?'Level '+LVL:MODE_LABEL[MODE]}`;
   $('title').textContent='Sempoa';
   $('idleH').textContent=`Sesi ${session+1} dari ${SESSIONS}`;
+  $('streak').innerHTML=streakTxt();
   $('startBtn').textContent=session===0?'Start':`Start Sesi ${session+1}`;
   $('idleP').innerHTML=`<b>${PK.sess[session].label}</b><br>80 soal · 3 menit. Setelah Start ada hitungan mundur 3-2-1, lalu soal langsung tampil.`;
 }
@@ -791,10 +812,11 @@ function showResult(){
   let h=`<div class="tro ${tt}">${trophy(tt)}<div class="tmsg">${tm}</div></div><div class="rhead">${r.used>=DURATION?'Waktu habis · soal ditutup':'Semua soal terjawab'}</div><div class="score">${r.correct}<small> / ${QCOUNT}</small></div><div class="racc">Akurasi ${acc}%</div>
   ${(r.bd||[]).map((b,i)=>`<div class="bdg ${b.k}" style="animation-delay:${.25+i*.18}s"><span class="bi">${IC(b.i)}</span><div><b>${b.t}</b><span>${esc(b.s)}</span></div></div>`).join('')}
   <div class="grp"><div class="li"><span>Dijawab</span><b>${r.answered}</b></div><div class="li"><span>Benar</span><b style="color:#30D158">${r.correct}</b></div><div class="li"><span>Salah</span><b style="color:#FF453A">${r.wrong}</b></div><div class="li"><span>Belum dijawab</span><b>${r.unanswered}</b></div><div class="li"><span>Tempo rata-rata</span><b>${av.toFixed(2)} dtk</b></div></div>
-  <div class="grp"><button class="li lk" id="rev" type="button"><span class="bl">${IC('list')}Tinjau jawaban</span><i>›</i></button></div>`;
+  <div class="grp"><button class="li lk" id="rev" type="button"><span class="bl">${IC('list')}Tinjau jawaban</span><i>›</i></button><button class="li lk" id="shr" type="button"><span class="bl">${IC('copy')}Bagikan hasil</span><i id="shrM">›</i></button></div>`;
   h+=last?`<button class="btn" id="rap">Lihat Rapor Latihan</button>`:`<button class="btn" id="next">Start Sesi ${session+1}</button>`;
   $('result').innerHTML=h;
   $('rev').onclick=()=>review(r.s);
+  $('shr').onclick=async()=>{const m=await bagikan(r,acc,av);if(m)$('shrM').textContent=m};
   if((r.bd||[]).length){confetti();try{navigator.vibrate&&navigator.vibrate([30,40,30])}catch(e){}}
   if(last)$('rap').onclick=rapor;else $('next').onclick=()=>{idleScreen();start()};
 }
