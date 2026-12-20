@@ -1,6 +1,6 @@
 /* Uji massal pembuat soal: node tests/uji-soal.js [jumlah_paket]  (butuh Playwright)
    Pemeriksa terpisah dari kode aplikasi: jumlah berjalan tidak negatif, kunci jawaban cocok, rentang angka,
-   tidak ada angka saling meniadakan, 80 soal per sesi, tanpa soal ganda atau jawaban kembar berurutan,
+   tidak ada angka saling meniadakan, 80 soal per sesi (30 untuk Master), tanpa soal ganda atau jawaban kembar berurutan,
    level sesuai mode, dan paket yang sama selalu menghasilkan soal yang sama. */
 const {chromium}=require('playwright');const path=require('path');
 const N=+process.argv[2]||2000, WORKERS=4;
@@ -9,7 +9,7 @@ const work=async(w)=>{const p=await b.newPage();p.on('pageerror',e=>console.log(
 await p.addInitScript(()=>localStorage.setItem('sempoaHelp','1'));
 await p.goto('file://'+path.resolve(__dirname,'../www/index.html'));await p.waitForTimeout(300);
 return p.evaluate(async({n,w})=>{
- const modes=[['bertahap',3],['campur',3],['sulit',3],['level',1],['level',2],['level',3],['level',4],['level',5]];
+ const modes=[['bertahap',3],['campur',3],['sulit',3],['level',1],['level',2],['level',3],['level',4],['level',5],['master',6]];
  const S={packets:0,sessions:0,soal:0,langkah:0,fail:[],det:0,perMode:{}};
  const bad=(m)=>{if(S.fail.length<8)S.fail.push(m)};
  for(let i=0;i<n;i++){
@@ -18,8 +18,9 @@ return p.evaluate(async({n,w})=>{
   if(pk.sess.length!==SESSIONS)bad('jumlah sesi '+pk.code);
   pk.sess.forEach((s,si)=>{
    S.sessions++;
-   if(s.qs.length!==QCOUNT)bad(`80 soal ${pk.code} s${si}: ${s.qs.length}`);
+   if(s.qs.length!==(m==='master'?30:80))bad(`jumlah soal ${pk.code} s${si}: ${s.qs.length}`);
    if(s.an.pass!==s.an.checks.length){S.mutu=S.mutu||{};s.an.checks.filter(c=>!c.ok).forEach(c=>{const k=c.t+' | '+c.d+' | '+s.label.slice(0,28);S.mutu[k]=(S.mutu[k]||0)+1});S.mutuN=(S.mutuN||0)+1}
+   if(m==='master'&&s.label!=='Level 6 · Master')bad('label master '+pk.code);
    if(m==='level'&&!s.label.includes('Level '+lv))bad(`label level ${pk.code}: ${s.label}`);
    const seen=new Set();
    s.qs.forEach((q,qi)=>{
@@ -28,11 +29,11 @@ return p.evaluate(async({n,w})=>{
     let run=0,ok=true;
     if(!t.length||t.length<2)ok=false;
     for(let k=0;k<t.length;k++){
-      if(!Number.isInteger(t[k])||t[k]===0||Math.abs(t[k])>99)ok=false;
+      if(!Number.isInteger(t[k])||t[k]===0||Math.abs(t[k])>(m==='master'?999:99))ok=false;
       if(k>0&&t[k]===-t[k-1])ok=false;
       run+=t[k];if(run<0)ok=false;
     }
-    if(run!==q.a||q.a<1)ok=false;
+    if(run!==q.a||q.a<1||(m==='master'&&(run>9999||q.fid.length<q.rows-1)))ok=false;
     if(!ok)bad(`soal salah ${pk.code} s${si} #${qi+1}: ${t.join(',')} kunci=${q.a} hitung=${run}`);
     const kk=t.join(',');if(seen.has(kk))bad(`soal ganda ${pk.code} s${si} #${qi+1}`);seen.add(kk);
     if(qi>0){const pq=s.qs[qi-1];if(pq.a===q.a)bad(`jawaban kembar berurutan ${pk.code} s${si} #${qi+1}`);if(pq.t.join(',')===kk)bad(`pola kembar ${pk.code}`)}
