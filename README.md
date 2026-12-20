@@ -49,6 +49,7 @@ Sempoa membantu anak dan pelajar melatih hitung mental dengan pola sempoa. Satu 
 | | |
 |---|---|
 | ⏱️ **Berwaktu** | 80 soal dalam 3 menit, seperti suasana lomba |
+| 🧩 **Mode Teknik** | Satu sesi melatih satu teknik pilihan: Langsung, Teman Kecil, Teman Besar, Teman Campuran, atau Pinjam Puluhan |
 | 🎯 **5 level + Master** | Dasar, Foundation, Menengah, Lanjut, Kompetisi, lalu **Master** (Level 6) |
 | ⚡ **Mode Kilat** | Angka muncul satu per satu lalu hilang (anzan), dengan soal dan level yang sama |
 | 🔧 **Perbaiki otomatis** | Membaca riwayat lalu melatih rumus yang paling lemah dan lambat |
@@ -57,6 +58,18 @@ Sempoa membantu anak dan pelajar melatih hitung mental dengan pola sempoa. Satu 
 | 🔔 **Pengingat & suara** | Notifikasi harian pada jam pilihan dan nada untuk benar atau salah (bisa dimatikan) |
 | 🔑 **Kode paket** | Kode yang sama menghasilkan soal yang sama, cocok untuk kelas atau les |
 | 🔒 **Privasi** | Tanpa akun, tanpa iklan, data hanya di HP Anda |
+
+## Mengapa anak perlu belajar sempoa
+
+Sempoa (abakus) mengajarkan berhitung lewat gerakan manik, lalu perlahan dipindahkan ke bayangan manik di kepala (*anzan*). Manfaat yang paling sering dikaitkan dengannya:
+
+- **Fondasi hitung yang kuat:** anak memahami nilai tempat (satuan, puluhan, ratusan) dan cara kerja penjumlahan serta pengurangan, bukan sekadar menghafal.
+- **Konsentrasi dan ketelitian:** satu kesalahan menggeser seluruh hasil, sehingga anak terbiasa fokus dan memeriksa langkahnya.
+- **Hitung mental yang cepat:** pola teman kecil, teman besar, dan teman campuran lama-lama menjadi refleks.
+- **Kepercayaan diri:** kemajuan mudah terlihat, dari akurasi, tempo, sampai level yang naik.
+- **Kebiasaan berlatih:** sesi pendek setiap hari lebih efektif daripada latihan panjang yang jarang.
+
+> Catatan jujur: bukti ilmiah tentang manfaat sempoa di luar kemampuan berhitung (misalnya kecerdasan umum atau prestasi semua mata pelajaran) belum seragam. Hasil juga berbeda antar anak. Aplikasi ini bertujuan melatih keterampilan berhitung dengan pola sempoa dan tidak menjanjikan hasil tertentu.
 
 ## Untuk orang tua
 
@@ -102,6 +115,7 @@ Sempoa membantu anak dan pelajar melatih hitung mental dengan pola sempoa. Satu 
 | **Campur** | Melatih kesiapan berpindah pola (5 level dalam satu sesi) |
 | **Sulit** | Latihan intensif level Lanjut–Kompetisi |
 | **Master** | Level 6 di atas Kompetisi: angka 2–3 digit di banyak tiang, total sampai ribuan. 30 soal dalam 5 menit |
+| **Teknik** | Satu sesi, satu teknik pilihan Anda. Tiap soal wajib memuat langkah teknik itu, naik dari 3 ke 4 angka |
 | **Pilih Level** | Fokus satu level (1 Dasar · 2 Foundation · 3 Menengah · 4 Lanjut · 5 Kompetisi) |
 | **Latihan Fokus** | Drill rumus terlemah, dibuat otomatis dari menu **Perbaiki** |
 
@@ -141,6 +155,8 @@ Setiap soal disimulasikan pada model manik sempoa (Langsung, Teman Kecil, Teman 
 | Paket sama menghasilkan soal sama | Terbukti pada 200 paket yang dibangun ulang |
 
 **Mode Master (versi 2.19)** diuji terpisah: 400 paket, 1.584 sesi, 118.020 soal, 0 soal salah pada pemeriksa yang sama (angka di atas belum mencakup Master). Soal Master dibangun per tiang dari rumus manik, bukan angka acak, dan total berjalan dijaga 1–9.999.
+
+**Mode Teknik (versi 2.20)** diuji terpisah: 1.200 paket (semua mode, termasuk Teknik), 4.768 sesi, 364.390 soal, 0 soal salah. Pada mode Teknik, sebaran digit sengaja tidak diseimbangkan karena satu teknik memang hanya memakai digit tertentu.
 
 Yang diperiksa pada tiap soal: jumlah berjalan tidak pernah negatif, kunci jawaban cocok, angka bukan nol dan paling besar 99 (999 pada Master), tidak ada angka yang saling meniadakan, 80 soal per sesi, tidak ada soal ganda, tidak ada dua soal berurutan dengan jawaban yang sama, dan level sesuai mode.
 
