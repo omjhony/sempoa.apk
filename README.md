@@ -24,6 +24,9 @@ Soal otomatis · berwaktu · riwayat & grafik perkembangan · bisa offline
 | 🎯 **5 level** | Dari Dasar sampai Kompetisi, naik bertahap atau campur |
 | 🔧 **Perbaiki otomatis** | Membaca riwayat lalu melatih rumus yang paling lemah dan lambat |
 | 📈 **Grafik** | Tren naik/turun, akurasi, dan tempo dari waktu ke waktu |
+| ⚡ **Mode Kilat** | Angka muncul satu per satu lalu hilang (anzan), dengan soal dan level yang sama |
+| 🔥 **Rangkaian harian** | Hitungan hari beruntun berlatih, plus tombol bagikan hasil ke WhatsApp |
+| 🔔 **Pengingat & suara** | Notifikasi latihan harian pada jam pilihan, dan nada untuk benar atau salah |
 | 🔑 **Kode paket** | Kode yang sama = soal yang sama, cocok untuk kelas atau les |
 | 🔒 **Privasi** | Tanpa akun, tanpa iklan, data hanya di HP Anda |
 

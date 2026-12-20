@@ -31,6 +31,7 @@ jobs:
           D=android/app/src/main
           cp native/*.java $D/java/id/sempoa/latihan/
           mkdir -p $D/res/xml && cp native/file_paths.xml $D/res/xml/
+          mkdir -p $D/res/drawable && cp native/ic_stat_sempoa.xml $D/res/drawable/
           python3 native/patch_manifest.py $D/AndroidManifest.xml
       - name: Build APK (rilis bertanda tangan bila secret ada, selain itu debug)
         env:

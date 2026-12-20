@@ -303,7 +303,7 @@ html{--x:0}
 <button type="button" data-a="hist"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Riwayat</button>
 <button type="button" data-a="upd"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>Update</button>
 <button type="button" data-a="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.6 2.4c-.7.4-1.1.9-1.1 1.7M12 16.8h.01"/></svg>Panduan</button>
-<button type="button" data-a="theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>Tema</button>
+<button type="button" data-a="set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Setelan</button>
 </nav>
 <div class="ver" id="verTxt"></div>
 
@@ -635,7 +635,7 @@ function analyze(qs,plan,kind){
 const ICP={"trophy":"<path d='M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3'/>","bolt":"<path d='M13 2 4 14h7l-1 8 9-12h-7z'/>","up":"<path d='M12 19V5M5 12l7-7 7 7'/>","shuffle": "<path d=\"M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5\"/>", "key": "<circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"m10.8 12.2 9.2-9.2M16 7l3 3\"/>", "chart": "<path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/>", "copy": "<rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V6a2 2 0 0 1 2-2h9\"/>", "down": "<path d=\"M12 4v12m0 0-4-4m4 4 4-4M5 20h14\"/>", "trash": "<path d=\"M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13\"/>", "refresh": "<path d=\"M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7\"/>", "undo": "<path d=\"M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3\"/>", "check": "<path d=\"m5 12 5 5 9-10\"/>", "list": "<path d=\"M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01\"/>"};
 const IC=n=>`<svg class="ic" viewBox="0 0 24 24">${ICP[n]}</svg>`;
 if(window.__OTA){document.querySelectorAll('head>*,body>*').forEach(n=>n.setAttribute('data-k','1'));document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('head>*:not([data-k]),body>*:not([data-k])').forEach(n=>n.remove()))}
-const BUILD=37,VER='2.17',UPD_URL='https://raw.githubusercontent.com/omjhony/sempoa.apk/main/www/index.html';
+const BUILD=38,VER='2.18',UPD_URL='https://raw.githubusercontent.com/omjhony/sempoa.apk/main/www/index.html';
 const $=id=>document.getElementById(id);
 const DURATION=180,TARGET=DURATION/QCOUNT;
 let SESSIONS=3,MODE='bertahap',LVL=3;
@@ -740,7 +740,7 @@ async function bagikan(r,acc,av){
 function idleScreen(){
   show('idle');dots();
   $('chooser').classList.toggle('hide',session!==0||results.length>0);
-  $('hdrR').textContent=`${SESSIONS} Sesi · ${MODE==='level'?'Level '+LVL:MODE_LABEL[MODE]}`;
+  $('hdrR').textContent=`${SESSIONS} Sesi · ${MODE==='level'?'Level '+LVL:MODE_LABEL[MODE]}${CFG.flash?' · Kilat':''}`;
   $('title').textContent='Sempoa';
   $('idleH').textContent=`Sesi ${session+1} dari ${SESSIONS}`;
   $('streak').innerHTML=streakTxt();
@@ -750,32 +750,91 @@ function idleScreen(){
 /* ---------- jalannya sesi ---------- */
 function start(){
   qs=PK.sess[session].qs;idx=0;log=log.filter(x=>x.s!==session);
-  show('count');let c=3;$('count').textContent=c;
-  const iv=setInterval(()=>{c--;if(c>0)$('count').textContent=c;else{clearInterval(iv);begin()}},1000);
+  show('count');let c=3;$('count').textContent=c;sfx.tick();
+  const iv=setInterval(()=>{c--;if(c>0){$('count').textContent=c;sfx.tick()}else{clearInterval(iv);sfx.go();begin()}},1000);
 }
 function begin(){running=true;show('quiz','row','counter','timer');endAt=Date.now()+DURATION*1000;render();tickFn();tick=setInterval(tickFn,200);$('ans').focus()}
 function tickFn(){const left=Math.max(0,Math.ceil((endAt-Date.now())/1000));$('timer').textContent=fmt(left);$('timer').classList.toggle('low',left<=10);if(left<=0)finish()}
+/* ---------- setelan: suara, tampilan Kilat, pengingat ---------- */
+let CFG={snd:1,flash:0,fms:1000,rem:0,rt:'17:00'};
+try{Object.assign(CFG,JSON.parse(localStorage.getItem('sempoaCfg')||'{}'))}catch(e){}
+const cfgSave=()=>{try{localStorage.setItem('sempoaCfg',JSON.stringify(CFG))}catch(e){}};
+let AC=null;
+function beep(f,d,v,type,at){
+  if(!CFG.snd)return;
+  try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+    const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+(at||0);
+    o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(v||.12,t);g.gain.exponentialRampToValueAtTime(.001,t+(d||.09));
+    o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+(d||.09)+.02)}catch(e){}
+}
+const sfx={ok:()=>beep(880,.07),no:()=>beep(196,.16,.1,'triangle'),tick:()=>beep(660,.08),go:()=>beep(990,.18),
+  end:()=>{beep(523,.12);beep(659,.12,.12,'sine',.12);beep(784,.22,.12,'sine',.24)}};
+const LN=()=>{try{return window.Capacitor&&Capacitor.isPluginAvailable&&Capacitor.isPluginAvailable('LocalNotifications')?Capacitor.Plugins.LocalNotifications:null}catch(e){return null}};
+async function setRem(on,hm){
+  const L=LN();if(!L)return {ok:false,msg:'Pengingat butuh APK terbaru. Ketuk Perbarui aplikasi di menu Update.'};
+  try{
+    await L.cancel({notifications:[{id:1}]});
+    if(!on)return {ok:true,msg:'Pengingat dimatikan.'};
+    const p=await L.requestPermissions();
+    if(p.display!=='granted')return {ok:false,msg:'Izin notifikasi ditolak. Aktifkan lewat pengaturan Android untuk Sempoa.'};
+    const [h,m]=hm.split(':').map(Number);
+    await L.schedule({notifications:[{id:1,title:'Waktunya latihan sempoa',body:'Satu sesi 3 menit menjaga rangkaian latihan harianmu.',schedule:{on:{hour:h,minute:m}}}]});
+    return {ok:true,msg:`Pengingat aktif setiap hari sekitar pukul ${hm}.`};
+  }catch(e){return {ok:false,msg:'Gagal mengatur pengingat.'}}
+}
+function setelan(){
+  const sg=(id,arr,cur)=>`<div class="seg" id="${id}">`+arr.map(([v,l])=>`<button type="button" data-v="${v}" class="${String(v)===String(cur)?'on':''}">${l}</button>`).join('')+'</div>';
+  openM('Setelan',`<div class="sec">Suara</div>${sg('cSnd',[[1,'Nyala'],[0,'Mati']],CFG.snd)}<div class="sub">Nada pendek untuk benar, salah, hitung mundur, dan akhir sesi.</div>
+  <div class="sec">Tampilan soal</div>${sg('cFl',[[0,'Biasa'],[1,'Kilat']],CFG.flash)}<div class="sub">Kilat: angka muncul satu per satu lalu hilang, jawab dari ingatan. Soal dan level sama persis dengan mode Biasa. Sesi Kilat ditandai di riwayat dan tidak dibandingkan dengan sesi Biasa.</div>
+  <div id="fmsW" class="${CFG.flash?'':'hide'}"><div class="sec">Lama tiap angka</div>${sg('cFm',[[1000,'1,0 dtk'],[700,'0,7 dtk'],[500,'0,5 dtk']],CFG.fms)}</div>
+  <div class="sec">Pengingat harian</div>${sg('cRm',[[0,'Mati'],[1,'Nyala']],CFG.rem)}
+  <div class="tools"><span class="sub">Jam</span><input type="time" id="cRt" value="${CFG.rt}" style="font:inherit;padding:8px 10px;border-radius:10px;border:1.5px solid var(--inputbd);background:var(--inputbg);color:var(--ink)"></div>
+  <div class="sub" id="cRmsg">${LN()?'Notifikasi muncul sekitar jam tersebut setiap hari.':'Pengingat butuh APK terbaru.'}</div>
+  <div class="sec">Tema</div><div class="grp"><button class="li lk" id="cTh" type="button"><span class="bl">Ganti tema</span><i style="font-style:normal;font-size:15px;color:var(--sub)">${TNAME[THEME]}</i></button></div>`);
+  const pick=(id,key,after)=>$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;
+    [...$(id).children].forEach(x=>x.classList.toggle('on',x===b));CFG[key]=+b.dataset.v;cfgSave();if(after)after()};
+  pick('cSnd','snd',()=>sfx.ok());
+  pick('cFl','flash',()=>{$('fmsW').classList.toggle('hide',!CFG.flash);$('hdrR').textContent=$('hdrR').textContent.replace(/ · Kilat$/,'')+(CFG.flash?' · Kilat':'')});
+  pick('cFm','fms');
+  const rem=async()=>{const r=await setRem(!!CFG.rem,CFG.rt);if(!r.ok&&CFG.rem){CFG.rem=0;cfgSave();[...$('cRm').children].forEach(x=>x.classList.toggle('on',x.dataset.v==='0'))}$('cRmsg').textContent=r.msg};
+  pick('cRm','rem',rem);
+  $('cRt').onchange=e=>{if(!e.target.value)return;CFG.rt=e.target.value;cfgSave();if(CFG.rem)rem()};
+  $('cTh').onclick=()=>{$('themeBtn').click();$('cTh').lastChild.textContent=TNAME[THEME]};
+}
+let flashT=0,flashing=false;
 function render(){
+  clearTimeout(flashT);
   $('counter').textContent=`${idx+1} dari ${QCOUNT}`;
-  $('nums').innerHTML=qs[idx].t.map(n=>`<span class="r"><span class="n">${n<0?'<b class="m">-</b>'+Math.abs(n):n}</span></span>`).join('');
-  $('ans').value='';qStart=Date.now();
+  const t=qs[idx].t,row=n=>`<span class="r"><span class="n">${n<0?'<b class="m">-</b>'+Math.abs(n):n}</span></span>`;
+  $('ans').value='';
+  $('nums').parentElement.style.minHeight=CFG.flash?'3.2em':'';
+  if(!CFG.flash){flashing=false;$('nums').innerHTML=t.map(row).join('');qStart=Date.now();return}
+  /* Kilat: satu angka per kali, jeda 120 dtk agar angka kembar tetap terlihat; waktu jawab dihitung setelah angka terakhir */
+  flashing=true;let i=0;const my=idx;$('nums').innerHTML='';
+  const step=()=>{
+    if(!running||idx!==my)return;
+    if(i<t.length){$('nums').innerHTML=`<span class="wrap">${row(t[i++])}</span>`;flashT=setTimeout(()=>{$('nums').innerHTML='';flashT=setTimeout(step,120)},CFG.fms)}
+    else{$('nums').innerHTML='<span class="wrap"><span class="r"><span class="n">?</span></span></span>';$('ans').value='';flashing=false;qStart=Date.now()}
+  };
+  flashT=setTimeout(step,250);
 }
 function submit(){
-  if(!running)return;const v=$('ans').value.trim();if(v==='')return;
+  if(!running||flashing)return;const v=$('ans').value.trim();if(v==='')return;
   const n=parseInt(v,10);
-  log.push({s:session,i:idx,q:qs[idx],given:n,ok:n===qs[idx].a,ms:Date.now()-qStart});
+  const okA=n===qs[idx].a;okA?sfx.ok():sfx.no();
+  log.push({s:session,i:idx,q:qs[idx],given:n,ok:okA,ms:Date.now()-qStart});
   idx++;if(idx>=QCOUNT){finish();return}
   render();$('ans').focus();
 }
 function finish(){
-  if(!running)return;running=false;clearInterval(tick);
+  if(!running)return;running=false;clearInterval(tick);clearTimeout(flashT);flashing=false;
   const L=log.filter(x=>x.s===session),used=Math.min(DURATION,Math.round(DURATION-(endAt-Date.now())/1000));
   const c=L.filter(x=>x.ok).length,bd=[];
   if(L.length){const cs=CATS.map(([k])=>{const X=L.filter(x=>catsOf(x.q).has(k));return[X.length,X.filter(x=>x.ok).length,Math.round(X.reduce((s,x)=>s+x.ms,0))]});
     const mt=Math.round(L.reduce((s,x)=>s+x.ms,0)),med=mt/L.length,fm={};
     L.forEach(x=>{x.q.fid.forEach(id=>{const o=fm[id]||(fm[id]=[0,0,0]);o[0]++;if(x.ok)o[1]++;o[2]+=Math.round(x.ms)})});
     const w=L.filter(x=>x.i>0&&(!x.ok||(x.ms>med*1.8&&x.ms>TARGET*1300))).sort((p,q)=>((q.ok?0:1e6)+q.ms)-((p.ok?0:1e6)+p.ms)).slice(0,15).map(x=>({t:x.q.t,m:Math.round(x.ms),o:x.ok?1:0}));
-    const H=hLoad(),lab=PK.sess[session].label,lv=(lab.match(/Level (\d)/)||[])[1],pv=H.filter(x=>lv&&(x.l||'').includes('Level '+lv));
+    const H=hLoad(),lab=PK.sess[session].label+(CFG.flash?' · Kilat':''),lv=(lab.match(/Level (\d)/)||[])[1],pv=H.filter(x=>lv&&(x.l||'').includes('Level '+lv)&&(x.l||'').includes('Kilat')===!!CFG.flash);
     if(pv.length){
       const best=Math.max(...pv.map(x=>x.o));if(c>best)bd.push({k:'rek',i:'trophy',t:'Rekor baru',s:`${c} benar (rekor sebelumnya ${best})`});
       const lt=pv[pv.length-1],tp=mt/L.length,tl=lt.a?lt.m/lt.a:0;
@@ -785,6 +844,7 @@ function finish(){
       if(bf)bd.push({k:'frm',i:'up',t:'Rumus lemah membaik',s:`${fmtF(bf.id)}: ${bf.p.toFixed(1)}s \u2192 ${bf.c.toFixed(1)}s`});
     }
     H.push({t:Date.now(),l:lab,a:L.length,o:c,u:used,m:mt,c:cs,f:fm,w});hSave(H)}
+  if(L.length)sfx.end();
   results.push({s:session,answered:L.length,correct:c,wrong:L.length-c,unanswered:QCOUNT-L.length,used,bd});
   session++;showResult();
 }
@@ -1090,6 +1150,12 @@ function petunjuk(){
   <li><b>Riwayat:</b> daftar sesi dan cadangan data.</li>
   <li><b>Update:</b> memeriksa versi baru aplikasi.</li>
   <li><b>Tema:</b> ganti tampilan Hitam, Terang, atau Gelap.</li></ol>
+  <div class="sec">Setelan (menu bawah)</div><ol class="how">
+  <li><b>Suara:</b> nada pendek untuk benar, salah, hitung mundur, dan akhir sesi. Bisa dimatikan.</li>
+  <li><b>Tampilan Kilat:</b> angka muncul satu per satu lalu hilang, jawab dari ingatan (anzan). Soal dan level sama persis dengan mode Biasa. Atur lama tiap angka 1,0 / 0,7 / 0,5 detik. Sesi Kilat ditandai di riwayat.</li>
+  <li><b>Pengingat harian:</b> notifikasi setiap hari pada jam pilihanmu. Butuh APK terbaru dan izin notifikasi.</li></ol>
+  <div class="sec">Rangkaian harian &amp; bagikan</div>
+  <div class="sub">Di atas tombol Start tampil jumlah hari beruntun berlatih. Di halaman hasil, ketuk <b>Bagikan hasil</b> untuk mengirim skor ke WhatsApp atau aplikasi lain.</div>
   <div class="sec">Kode paket</div>
   <div class="sub">Kode seperti <b>3B-K7Q2-9XMA</b> selalu menghasilkan soal yang sama. Bagikan ke teman atau murid, lalu tempel lewat <b>Pakai kode</b> dan <b>Terapkan</b>. <b>Analisis</b> menampilkan kunci jawaban dan penjelasan paket.</div>
   <div class="sec">Jenis langkah hitung</div><ol class="how">
@@ -1129,6 +1195,7 @@ $('tabbar').onclick=e=>{const t=e.target.closest('button');if(!t)return;const x=
   else if(x==='hist'){riwayat();setTab('hist')}
   else if(x==='upd'){$('updBtn').click();setTab('upd')}
   else if(x==='help'){petunjuk();setTab('help')}
+  else if(x==='set'){setelan();setTab('set')}
   else $('themeBtn').click()};
 $('updBtn').onclick=()=>updView('Ketuk “Cek sekarang” untuk melihat apakah ada versi baru.');
 $('startBtn').onclick=start;
