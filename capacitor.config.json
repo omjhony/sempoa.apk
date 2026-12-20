@@ -1,1 +1,1 @@
-{"appId":"id.sempoa.latihan","appName":"Sempoa","webDir":"www","android":{"allowMixedContent":false}}
+{"appId":"id.sempoa.latihan","appName":"Sempoa","webDir":"www","android":{"allowMixedContent":false},"plugins":{"LocalNotifications":{"smallIcon":"ic_stat_sempoa","iconColor":"#2284CC"}}}
