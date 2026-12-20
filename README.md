@@ -49,7 +49,7 @@ Sempoa membantu anak dan pelajar melatih hitung mental dengan pola sempoa. Satu 
 | | |
 |---|---|
 | ⏱️ **Berwaktu** | 80 soal dalam 3 menit, seperti suasana lomba |
-| 🎯 **5 level** | Dasar, Foundation, Menengah, Lanjut, Kompetisi |
+| 🎯 **5 level + Master** | Dasar, Foundation, Menengah, Lanjut, Kompetisi, lalu **Master** (Level 6) |
 | ⚡ **Mode Kilat** | Angka muncul satu per satu lalu hilang (anzan), dengan soal dan level yang sama |
 | 🔧 **Perbaiki otomatis** | Membaca riwayat lalu melatih rumus yang paling lemah dan lambat |
 | 📈 **Grafik** | Tren naik atau turun, akurasi, dan tempo dari waktu ke waktu |
@@ -101,6 +101,7 @@ Sempoa membantu anak dan pelajar melatih hitung mental dengan pola sempoa. Satu 
 | **Mudah → Sulit** | Pemanasan lalu naik tiap sesi sampai level Kompetisi |
 | **Campur** | Melatih kesiapan berpindah pola (5 level dalam satu sesi) |
 | **Sulit** | Latihan intensif level Lanjut–Kompetisi |
+| **Master** | Level 6 di atas Kompetisi: angka 2–3 digit di banyak tiang, total sampai ribuan. 30 soal dalam 5 menit |
 | **Pilih Level** | Fokus satu level (1 Dasar · 2 Foundation · 3 Menengah · 4 Lanjut · 5 Kompetisi) |
 | **Latihan Fokus** | Drill rumus terlemah, dibuat otomatis dari menu **Perbaiki** |
 
@@ -139,7 +140,9 @@ Setiap soal disimulasikan pada model manik sempoa (Langsung, Teman Kecil, Teman 
 | **Soal salah** | **0** |
 | Paket sama menghasilkan soal sama | Terbukti pada 200 paket yang dibangun ulang |
 
-Yang diperiksa pada tiap soal: jumlah berjalan tidak pernah negatif, kunci jawaban cocok, angka bukan nol dan paling besar 99, tidak ada angka yang saling meniadakan, 80 soal per sesi, tidak ada soal ganda, tidak ada dua soal berurutan dengan jawaban yang sama, dan level sesuai mode.
+**Mode Master (versi 2.19)** diuji terpisah: 400 paket, 1.584 sesi, 118.020 soal, 0 soal salah pada pemeriksa yang sama (angka di atas belum mencakup Master). Soal Master dibangun per tiang dari rumus manik, bukan angka acak, dan total berjalan dijaga 1–9.999.
+
+Yang diperiksa pada tiap soal: jumlah berjalan tidak pernah negatif, kunci jawaban cocok, angka bukan nol dan paling besar 99 (999 pada Master), tidak ada angka yang saling meniadakan, 80 soal per sesi, tidak ada soal ganda, tidak ada dua soal berurutan dengan jawaban yang sama, dan level sesuai mode.
 
 Pemeriksaan keragaman bawaan aplikasi (sebaran digit dan cakupan rumus) lolos di 99,85% sesi. Pada 30 dari 19.992 sesi, semuanya level Dasar, keragamannya sedikit di bawah target. Ini soal variasi, bukan kesalahan hitung.
 
