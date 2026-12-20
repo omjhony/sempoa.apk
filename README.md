@@ -16,6 +16,18 @@ Soal otomatis · berwaktu · mode Kilat (anzan) · grafik perkembangan · bisa o
 
 </div>
 
+<div align="center">
+
+### ✅ Sudah diuji ribuan kali
+
+| 5.000 | 19.992 | 1.599.360 | 3.803.799 | **0** |
+|:---:|:---:|:---:|:---:|:---:|
+| paket diuji | sesi diuji | soal diuji | langkah hitung | **soal salah** |
+
+Semua mode dan level, diperiksa oleh pemeriksa yang terpisah dari kode aplikasi. [Lihat rincian](#kualitas-soal).
+
+</div>
+
 <table align="center">
   <tr>
     <td><img src="assets/screenshots/1-latihan.png" width="190" alt="Layar latihan"></td>
