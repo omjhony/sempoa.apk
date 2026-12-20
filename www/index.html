@@ -947,9 +947,17 @@ function riwayat(g){
   openM(TT,h);if(!g)wireBackup();
 }
 /* ---------- pembaruan (OTA dari GitHub) ---------- */
+const APK_URL='https://github.com/omjhony/sempoa.apk/releases/download/terbaru/sempoa.apk';
+const APKP=()=>{try{return window.Capacitor&&Capacitor.isPluginAvailable&&Capacitor.isPluginAvailable('Installer')?Capacitor.Plugins.Installer:null}catch(e){return null}};
+async function pasangApk(){
+  const m=$('updMsg');m.textContent='Mengunduh APK… tunggu sampai layar pemasangan Android muncul.';
+  try{await APKP().install({url:APK_URL});m.textContent='Ketuk “Pasang” pada layar Android. Riwayat tetap aman bila tanda tangan APK sama.'}
+  catch(e){m.textContent=(e&&e.message)==='izin'?'Aktifkan izin “Pasang aplikasi tidak dikenal” untuk Sempoa di pengaturan yang terbuka, lalu kembali dan ketuk tombol ini lagi.':'Gagal memperbarui: '+((e&&e.message)||'periksa internet')}
+}
 function updView(msg,btn){
-  openM('Pembaruan',`<div class="stats"><div class="st"><b>${VER}</b><span>versi terpasang (build ${BUILD})</span></div><div class="st"><b>${window.__OTA?'Update':'Bawaan'}</b><span>sumber halaman</span></div></div><div class="ins" id="updMsg">${msg}</div><div class="tools">${btn||''}<button class="mini" id="updChk" type="button">${IC('refresh')}Cek sekarang</button><a class="mini" id="updApk" href="https://github.com/omjhony/sempoa.apk/releases/download/terbaru/sempoa.apk" rel="noopener" style="text-decoration:none;display:inline-block">${IC('down')}Unduh APK terbaru</a>${window.__OTA?`<button class="mini" id="updBack" type="button">${IC('undo')}Kembali ke versi bawaan</button>`:''}</div><div class="sub">Pembaruan diambil dari GitHub (butuh internet hanya saat dicek). <b>Unduh APK terbaru</b> dipakai untuk mengganti ikon dan bagian dasar aplikasi: cadangkan riwayat dulu, lalu ikuti petunjuk pemasangan Android. Soal dan riwayat tidak terhapus.</div>`);
+  openM('Pembaruan',`<div class="stats"><div class="st"><b>${VER}</b><span>versi terpasang (build ${BUILD})</span></div><div class="st"><b>${window.__OTA?'Update':'Bawaan'}</b><span>sumber halaman</span></div></div><div class="ins" id="updMsg">${msg}</div><div class="tools">${btn||''}<button class="mini" id="updChk" type="button">${IC('refresh')}Cek sekarang</button>${APKP()?`<button class="mini" id="updApk" type="button">${IC('down')}Perbarui aplikasi (APK)</button>`:`<a class="mini" id="updApk" href="${APK_URL}" rel="noopener" style="text-decoration:none;display:inline-block">${IC('down')}Unduh APK terbaru</a>`}${window.__OTA?`<button class="mini" id="updBack" type="button">${IC('undo')}Kembali ke versi bawaan</button>`:''}</div><div class="sub">Pembaruan diambil dari GitHub (butuh internet hanya saat dicek). Tombol APK dipakai untuk mengganti ikon dan bagian dasar aplikasi. Cadangkan riwayat dulu lewat menu Riwayat. Soal dan riwayat tidak terhapus.</div>`);
   $('updChk').onclick=cekUpdate;
+  if(APKP()&&$('updApk'))$('updApk').onclick=pasangApk;
   if($('updBack'))$('updBack').onclick=()=>{try{localStorage.removeItem('sempoaOTA');localStorage.removeItem('sempoaBoot')}catch(e){}location.reload()};
   if($('updGo'))$('updGo').onclick=()=>location.reload();
 }
