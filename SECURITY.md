@@ -10,7 +10,7 @@ Cantumkan versi aplikasi (menu **Update**), langkah untuk mengulang masalahnya, 
 
 - Unduh APK **hanya** dari halaman [Releases](../../releases/tag/terbaru) repo ini.
 - Jangan memasang `sempoa.apk` yang dikirim lewat chat, grup, atau situs lain.
-- Aplikasi tidak meminta akun, tidak memuat iklan, dan tidak mengirim data latihan ke server mana pun.
+- Aplikasi tidak meminta akun, tidak memuat iklan, dan tidak mengirim data secara otomatis. Satu-satunya pengiriman data adalah laporan opsional yang Anda periksa dan kirim sendiri lewat GitHub.
 
 ## Versi yang didukung
 

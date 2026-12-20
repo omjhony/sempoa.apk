@@ -56,12 +56,13 @@ Sempoa membantu anak dan pelajar melatih hitung mental dengan pola sempoa. Satu 
 | 🔥 **Rangkaian harian** | Hitungan hari beruntun berlatih, plus tombol bagikan hasil |
 | 🔔 **Pengingat & suara** | Notifikasi harian pada jam pilihan dan nada untuk benar atau salah (bisa dimatikan) |
 | 🔑 **Kode paket** | Kode yang sama menghasilkan soal yang sama, cocok untuk kelas atau les |
-| 🔒 **Privasi** | Tanpa akun, tanpa iklan, data hanya di HP Anda |
+| 🔒 **Privasi** | Tanpa akun, tanpa iklan, data hanya di HP Anda. Laporan ke GitHub hanya jika Anda memilihnya |
+| 🧠 **Laporan opsional** | Kirim ringkasan anonim ke GitHub untuk membantu memperbaiki soal dan mencari bug |
 
 ## Untuk orang tua
 
 - 🛡️ **Aman:** tanpa iklan, tanpa akun, tanpa pembelian di dalam aplikasi, dan tanpa tautan keluar.
-- 🔒 **Privasi terjaga:** hasil latihan hanya tersimpan di HP dan tidak dikirim ke mana pun.
+- 🔒 **Privasi terjaga:** hasil latihan hanya tersimpan di HP. Tidak ada yang terkirim kecuali Anda sendiri memilih **Setelan → Lihat dan kirim laporan**.
 - 📶 **Bisa offline:** cocok untuk perjalanan atau tempat tanpa sinyal.
 - 🪜 **Bertahap:** mode *Mudah → Sulit* menaikkan tingkat otomatis.
 - ⏱️ **Singkat:** satu sesi hanya 3 menit, mudah dijadikan kebiasaan harian.
@@ -150,6 +151,10 @@ npm install playwright
 node tests/uji-soal.js 5000
 ```
 
+## Laporan opsional untuk perbaikan
+
+Di **Setelan → Lihat dan kirim laporan**, Anda bisa mengirim ringkasan anonim (akurasi, tempo, rumus yang paling lemah, galat aplikasi) sebagai Issue di repo ini. Laporan dipakai untuk mencari bug dan menyusun latihan yang lebih tepat. Pengiriman tidak otomatis: Anda melihat isinya dulu dan mengirimnya lewat akun GitHub sendiri. Pengelola dapat merangkum semua laporan dengan `node tools/analisis-laporan.js`.
+
 ## Cadangkan riwayat Anda
 
 Riwayat tersimpan **hanya di HP ini**. Jika aplikasi dicopot atau datanya dihapus, riwayat ikut hilang.
@@ -167,7 +172,12 @@ Tidak. Internet hanya dipakai saat memeriksa pembaruan.
 
 <details>
 <summary><b>Ada iklan atau pelacakan?</b></summary>
-Tidak ada. Aplikasi tidak meminta akun dan tidak mengirim data latihan ke mana pun.
+Tidak ada. Aplikasi tidak meminta akun dan tidak mengirim data apa pun secara otomatis.
+</details>
+
+<details>
+<summary><b>Apa isi laporan opsional, dan siapa yang melihatnya?</b></summary>
+Laporan hanya ringkasan angka: versi aplikasi, jumlah sesi, akurasi, tempo, jumlah sesi per level, delapan rumus yang paling lemah, dan pesan galat aplikasi (jika ada). Tidak ada nama, tidak ada data perangkat, dan tidak ada jawaban per soal. Anda melihat isinya dulu, lalu laporan dikirim lewat akun GitHub Anda sendiri sebagai Issue yang <b>publik</b>. Tidak ada yang terkirim kalau Anda tidak menekan Kirim di GitHub.
 </details>
 
 <details>
